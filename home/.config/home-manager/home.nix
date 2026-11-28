@@ -45,6 +45,7 @@ in
         fzf
         gum
         age
+        sops
         aria2
         util-linux
         coreutils

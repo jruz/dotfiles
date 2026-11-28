@@ -6,6 +6,7 @@ mod home-manager '.just/home-manager.just'
 mod nix-darwin '.just/nix-darwin.just'
 mod docker '.just/docker.just'
 mod tools '.just/tools.just'
+mod sops '.just/sops.just'
 
 # ─── main ─────────────────────────────────────────────────────────────────────
 
