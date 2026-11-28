@@ -3,10 +3,11 @@ use std/assert
 def test-path-module-preserves-order-and-removes-duplicates []: nothing -> nothing {
     $env.PATH = [/example/tools /example/tools /usr/bin]
     use _path.nu
-    assert equal ($env.PATH | first 4) [
+    assert equal ($env.PATH | first 5) [
         ($env.HOME | path join .cargo bin)
         ($env.HOME | path join .amp bin)
         ($env.HOME | path join .orbstack bin)
+        ($env.HOME | path join .nix-profile bin)
         /example/tools
     ]
     assert ('/usr/bin' in $env.PATH)

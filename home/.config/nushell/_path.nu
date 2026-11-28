@@ -1,7 +1,6 @@
 export-env {
   let base_paths = [
     "/opt/homebrew/bin"
-    $"($env.HOME)/.nix-profile/bin"
     "/nix/var/nix/profiles/default/bin"
     "/run/current-system/sw/bin"
     "/usr/local/bin"
@@ -23,6 +22,7 @@ export-env {
   $env.PATH = (
     $existing_path
     | append $base_paths
+    | prepend $"($env.HOME)/.nix-profile/bin"
     | prepend $"($env.HOME)/.orbstack/bin"
     | prepend $"($env.HOME)/.amp/bin"
     | prepend $"($env.HOME)/.cargo/bin"
