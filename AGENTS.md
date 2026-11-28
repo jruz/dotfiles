@@ -16,6 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Use `bat --style=numbers --line-range <start>:<end> <file>` to inspect a bounded file slice with line numbers.
 - Do not use `sed --lines`; `sed` has no `--lines` flag.
+- Never run broad filesystem searches over `~`, `~/Library` or `/`.
 
 ## Repository Overview
 
