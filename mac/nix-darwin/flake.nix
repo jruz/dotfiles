@@ -110,6 +110,9 @@
               AuthenticationMethods publickey
               PasswordAuthentication no
               KbdInteractiveAuthentication no
+
+              Match User jruz
+                SetEnv PATH=/Users/jruz/.nix-profile/bin:/run/current-system/sw/bin:/usr/bin:/bin:/usr/sbin:/sbin
             '';
           };
 
