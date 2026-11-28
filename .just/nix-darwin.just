@@ -1,7 +1,8 @@
 set working-directory := '..'
 
 diff:
-    vimdiff ~/.config/nix-darwin/flake.nix ~/dev/dotfiles/mac/nix-darwin/flake.nix
+    vimdiff ~/.config/nix-darwin/flake.nix \
+      ~/dev/dotfiles/mac/nix-darwin/flake.nix
 
 edit:
     cp -r ~/.config/nix-darwin ~/dev/dotfiles/mac

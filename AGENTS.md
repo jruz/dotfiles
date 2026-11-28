@@ -39,7 +39,7 @@ The repository is organized into platform-specific directories with a shared bas
 
 Configuration deployment uses GNU Stow to symlink files from these directories to the home directory.
 
-**IMPORTANT**: When editing configuration files, ALWAYS edit the source files in this repository (e.g., `home/.config/...`), NOT the symlinked files in `~/`. The files in `~/.config/` are symlinks pointing back to this repo. Editing directly in `~/.claude/` or `~/.config/` would work but defeats the purpose of version control. Always make changes here in the dotfiles repo.
+Edit configuration files in this repository rather than through symlinks in `~/.config/` or `~/.claude/`.
 
 ## Package Management Strategy
 
@@ -62,8 +62,10 @@ The repository uses a two-tier package management approach:
 - `sandbox` picks the image from the command: `pnpm` and `node` use the node image, `bun` uses the bun image.
 - Install dependencies and run dependency tools with `sandbox pnpm`, for example `sandbox pnpm exec tsc`.
 - Run scripts and tests with `sandbox bun`.
-- Docker uses its active context; no OrbStack-specific context is required.
-- The Git root is mounted at `/app` and the working directory follows the current subdirectory; the container root filesystem is read-only.
+- Docker uses its active context.
+- The Git root is mounted at `/app`.
+- The working directory follows the current subdirectory.
+- The container root filesystem is read-only.
 - The container runs as the host user, so files it writes keep your ownership.
 - Dependencies live in the repository `node_modules`.
 - The pnpm store `~/.local/share/pnpm` and cache `~/.cache/pnpm` are shared with the host at the same paths.
@@ -71,9 +73,9 @@ The repository uses a two-tier package management approach:
 
 ## TypeScript Tooling
 
-- Run `just ts::check` for TypeScript checks.
-- Run `just ts::fix` for lint fixes and formatting.
-- Run `just bun::test` for script tests.
+- `just ts::check` runs TypeScript checks.
+- `just ts::fix` fixes lint and formatting issues.
+- `just bun::test` runs script tests.
 
 ## Herdr
 
@@ -178,13 +180,16 @@ The nix-darwin configuration is deployed to `~/.config/nix-darwin` and applied v
 - The self-hosted runner reads `renovate.json` and opens PRs that automerge after CI passes.
 - Releases wait 7 days, except `jruz/*` repositories.
 - Pin every Home Manager dependency to a stable release so Renovate can bump it:
-  - Git repository with a flake: add a flake input with `?ref=vX.Y.Z` and add the repository to the flake regex manager. Renovate refreshes `flake.lock`.
-  - Release binaries: package them in `home/.config/home-manager/packages/` with a `version` and per-platform hashes, add a regex manager for the version, and add the hash source to `scripts/renovate-package-hashes.ts`. Renovate refreshes the hashes.
+  - For Git flakes, pin the input with `?ref=vX.Y.Z`.
+  - Add the repository to the flake regex manager so Renovate refreshes `flake.lock`.
+  - Package release binaries in `home/.config/home-manager/packages/` with a `version` and per-platform hashes.
+  - Add a regex manager for each binary package version.
+  - Register each hash source in `scripts/renovate-package-hashes.ts` so Renovate refreshes the hashes.
   - npm release channel: use the npm datasource with `followTag` pointing at the stable dist-tag.
 - Post-upgrade commands must match `allowedCommands` in `~/dev/projects/server/server/renovate/config.json`.
-- Pi is updated manually with `just pi-update`.
-- Validate with `just tools::check`.
-- Preview lookups with `just tools::renovate-dry-run` and read `tmp/renovate-dry-run.log`.
+- `just pi-update` updates Pi manually.
+- `just tools::check` validates the configuration.
+- `just tools::renovate-dry-run` previews lookups in `tmp/renovate-dry-run.log`.
 
 ### IB Gateway (macOS)
 
@@ -232,8 +237,8 @@ When modifying configurations:
 
 1. Edit files in the appropriate `home*/` directory within this repository
 2. Run the appropriate `just stow-*` command to symlink changes
-3. For Nix Home Manager changes, edit `home/.config/home-manager/home.nix` and run `just home-manager::switch`
-4. For macOS system settings, edit `mac/nix-darwin/flake.nix` and use `just nix-darwin::switch`
+3. `just home-manager::switch` applies changes to `home/.config/home-manager/home.nix`.
+4. `just nix-darwin::switch` applies changes to `mac/nix-darwin/flake.nix`.
 
 ## Platform-Specific Notes
 

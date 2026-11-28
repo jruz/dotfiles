@@ -1,11 +1,11 @@
-mod ts '.just/ts.justfile'
-mod bun '.just/bun.justfile'
-mod nushell '.just/nushell.justfile'
-mod nix '.just/nix.justfile'
-mod home-manager '.just/home-manager.justfile'
-mod nix-darwin '.just/nix-darwin.justfile'
-mod docker '.just/docker.justfile'
-mod tools '.just/tools.justfile'
+mod ts '.just/ts.just'
+mod bun '.just/bun.just'
+mod nushell '.just/nushell.just'
+mod nix '.just/nix.just'
+mod home-manager '.just/home-manager.just'
+mod nix-darwin '.just/nix-darwin.just'
+mod docker '.just/docker.just'
+mod tools '.just/tools.just'
 
 # ─── main ─────────────────────────────────────────────────────────────────────
 

@@ -4,4 +4,5 @@
 - Use `npm` for an npm version mapped to a GitHub flake reference.
 - Add a recipe calling `nu scripts/nix-package-update.nu <key>`.
 - The orchestrator checks cleanliness before editing and commits only the configured path and Home Manager lockfile.
-- Test with `just nix-package-update-test` and `just bun::test`.
+- `just nix-package-update-test` verifies the update workflow.
+- `just bun::test` runs the script tests.

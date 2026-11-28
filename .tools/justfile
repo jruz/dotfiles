@@ -1,5 +1,5 @@
-mod renovate 'renovate.justfile'
-mod woodpecker 'woodpecker.justfile'
+mod renovate 'renovate.just'
+mod woodpecker 'woodpecker.just'
 
 check:
     just --justfile {{ justfile() }} woodpecker::check

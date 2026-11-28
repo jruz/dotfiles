@@ -28,7 +28,8 @@ activate:
     let flake = $"($env.HOME)/.config/home-manager#jruz@($system)"
     ^home-manager switch --flake $flake
     if $env.LAST_EXIT_CODE != 0 { exit $env.LAST_EXIT_CODE }
-    ^cp $"($env.HOME)/.config/home-manager/flake.lock" home/.config/home-manager/flake.lock
+    (^cp $"($env.HOME)/.config/home-manager/flake.lock"
+      home/.config/home-manager/flake.lock)
     if $env.LAST_EXIT_CODE != 0 { exit $env.LAST_EXIT_CODE }
     ^bat cache --build
 
@@ -41,7 +42,9 @@ config-check:
       --apply builtins.attrNames
       | from json)
     for name in $configurations {
-      ^nix eval --raw $"($flake)#homeConfigurations.\"($name)\".activationPackage.drvPath" | ignore
+      (^nix eval --raw
+        $"($flake)#homeConfigurations.\"($name)\".activationPackage.drvPath"
+        | ignore)
     }
 
 build-check:
@@ -50,6 +53,7 @@ build-check:
       --impure
       --raw
       --expr "builtins.currentSystem")
+    let flake = "path:./home/.config/home-manager"
     (^nix build
       --no-link
-      $"path:./home/.config/home-manager#homeConfigurations.\"jruz@($system)\".activationPackage")
+      $"($flake)#homeConfigurations.\"jruz@($system)\".activationPackage")
