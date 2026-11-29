@@ -68,7 +68,7 @@ def eject-installer [volume: string]: nothing -> nothing {
   try {
     ^diskutil eject $volume
   } catch {|err|
-    print --stderr $err.rendered
+    log error $err.rendered
     ^diskutil eject force $volume
   }
 }
@@ -128,7 +128,7 @@ def main []: nothing -> nothing {
   let volume = ($temporary | path join installer)
   let result = (try {
     log info "Downloading the latest IB Gateway installer..."
-    ^curl --fail --location --retry 2 --output $dmg $URL
+    http get --max-time 15sec $URL | save --raw $dmg
     ^diskutil image attach --nobrowse --readOnly --mountPoint $volume $dmg
     let app = (install-gateway $volume $applications)
     if $app == null {
@@ -139,7 +139,7 @@ def main []: nothing -> nothing {
       true
     }
   } catch {|err|
-    print --stderr $err.rendered
+    log error $err.rendered
     false
   })
   eject-installer $volume
