@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 # vim: ft=nu
 
-const ADGUARD_SERVERS = ["10.0.0.1" "192.168.0.105"]
+const ADGUARD_SERVERS = ["100.64.0.1" "100.64.0.2" "192.168.0.105"]
 
 def is-osx []: nothing -> bool {
     (uname).kernel-name == "Darwin"
