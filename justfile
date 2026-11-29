@@ -239,6 +239,15 @@ mac-update:
     brew update
     cd home-mac && brew bundle upgrade
 
+[macos]
+ibgateway-check:
+    nu scripts/ibgateway-update.nu check
+
+[macos]
+ibgateway-update:
+    nix shell ./mac/nix-darwin#darwinPackages.dockutil \
+      --command nu scripts/ibgateway-update.nu
+
 # ─── ubuntu ───────────────────────────────────────────────────────────────────
 
 ubuntu-update:

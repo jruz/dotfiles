@@ -184,6 +184,12 @@ The nix-darwin configuration is deployed to `~/.config/nix-darwin` and applied v
 - Validate with `just tools::check`.
 - Preview lookups with `just tools::renovate-dry-run` and read `tmp/renovate-dry-run.log`.
 
+### IB Gateway (macOS)
+
+- `just ibgateway-check` compares the installed IB Gateway build with IBKR's latest release.
+- `just ibgateway-update` downloads and verifies the latest installer, installs it under `~/Applications`, and updates the Dock launcher.
+- Quit IB Gateway before updating. The update recipe requires Apple Silicon macOS and manages the installer disk image automatically.
+
 ### macOS Notifications (ntfy)
 
 - Requires `ntfy` and `terminal-notifier`.
