@@ -1,21 +1,20 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# Dotfiles
 
 ## Terminal Environment
 
 - Shell: Nushell
 - Terminal: Ghostty
-- Multiplexer: Zellij
+- Multiplexer: Tmux
 
 ## Custom Binaries
 
 - Prefix custom executable names in `home/.local/bin/` with `,` (for example `,kill-port`).
 
-## Tool Usage
+## Layout and Stow
 
 - Use `bat --style=numbers --line-range <start>:<end> <file>` to inspect a bounded file slice with line numbers.
-- Do not use `sed --lines`; `sed` has no `--lines` flag.
+- Do not use `sed --lines`.
+- `sed` has no `--lines` flag.
 - Never run broad filesystem searches over `~`, `~/Library` or `/`.
 
 ## Repository Overview
@@ -37,9 +36,16 @@ The repository is organized into platform-specific directories with a shared bas
 - `windows/` - Windows-specific configurations
 - `mac/nix-darwin/` - Nix Darwin system configuration for macOS
 
-Configuration deployment uses GNU Stow to symlink files from these directories to the home directory.
+GNU Stow symlinks these folders into `~`, and edits to stowed files take effect immediately.
+Edit files in this repository rather than through symlinks in `~/.config/` or `~/.claude/`.
 
-Edit configuration files in this repository rather than through symlinks in `~/.config/` or `~/.claude/`.
+- `just stow-home` stows the shared `home/` directory.
+- `just stow-linux` stows `home/` before `home-linux/`.
+- `just stow-mac` stows `home/` before `home-mac/`.
+- `just stow` picks the recipe for the current OS.
+- Stow excludes `home/.config/home-manager/`.
+- `mac/nix-darwin/` and `windows/` are not stowed.
+- `scripts/` holds bun and nushell scripts used by recipes
 
 ## Package Management Strategy
 
@@ -56,26 +62,21 @@ The repository uses a two-tier package management approach:
 
 **IMPORTANT**: Always use `just` recipes instead of running raw commands like `brew bundle`, `home-manager switch`, or `darwin-rebuild switch`. The justfile wraps these commands with additional setup steps. Run `just --list` to see available recipes.
 
-## Development Sandbox
+## Checks
 
-- The root `flake.nix` provides `sandbox` through the default development shell.
-- `sandbox` picks the image from the command: `pnpm` and `node` use the node image, `bun` uses the bun image.
-- Install dependencies and run dependency tools with `sandbox pnpm`, for example `sandbox pnpm exec tsc`.
-- Run scripts and tests with `sandbox bun`.
-- Docker uses its active context.
-- The Git root is mounted at `/app`.
-- The working directory follows the current subdirectory.
-- The container root filesystem is read-only.
-- The container runs as the host user, so files it writes keep your ownership.
-- Dependencies live in the repository `node_modules`.
-- The pnpm store `~/.local/share/pnpm` and cache `~/.cache/pnpm` are shared with the host at the same paths.
-- Files inside the repository remain accessible and writable, including live dotfiles.
-
-## TypeScript Tooling
-
-- `just ts::check` runs TypeScript checks.
-- `just ts::fix` fixes lint and formatting issues.
-- `just bun::test` runs script tests.
+- `just check` runs every linter in parallel.
+- Run the full check after every change.
+- `just fix` auto-fixes formatting and lint across all languages
+- `just test` runs bun, oxlint rule and nushell tests
+- Submodule recipes use `::`, never `-`
+- Scoped recipes:
+  - `just ts::check`
+  - `just ts::fix`
+  - `just nushell::check`
+  - `just nushell::test`
+  - `just bun::test`
+  - `just nix::check`
+  - `just nix::build`
 
 ## Herdr
 
@@ -195,7 +196,8 @@ The nix-darwin configuration is deployed to `~/.config/nix-darwin` and applied v
 
 - `just ibgateway-check` compares the installed IB Gateway build with IBKR's latest release.
 - `just ibgateway-update` downloads and verifies the latest installer, installs it under `~/Applications`, and updates the Dock launcher.
-- Quit IB Gateway before updating. The update recipe requires Apple Silicon macOS and manages the installer disk image automatically.
+- Quit IB Gateway before updating.
+- The update recipe requires Apple Silicon macOS and manages the installer disk image automatically.
 
 ### macOS Notifications (ntfy)
 
@@ -211,32 +213,20 @@ The nix-darwin configuration is deployed to `~/.config/nix-darwin` and applied v
 
 ### System Updates
 
-Ubuntu full system upgrade:
-
-```bash
-just ubuntu-update
-```
-
 ## Configuration Files
 
 Key configuration locations:
 
 - Neovim: `home/.config/nvim/`
-- Zsh: `home/.zshrc`, `home/.config/zsh/`
 - Tmux: `home/.tmux.conf`
-- Helix: `home/.config/helix/`
-- Yazi: `home/.config/yazi/`
-- Ripgrep: `home/.config/rg/config`
-- Alacritty: `home/.config/alacritty/`
-- Ghostty: `home/.config/ghostty/`
-- Git UI tools: `home/.config/gitui/`, `home/.config/lazygit/`
+- Nushell: `home/.config/nushell/`
 
 ## Development Workflow
 
 When modifying configurations:
 
 1. Edit files in the appropriate `home*/` directory within this repository
-2. Run the appropriate `just stow-*` command to symlink changes
+2. `just stow` symlinks changes for the current OS.
 3. `just home-manager::switch` applies changes to `home/.config/home-manager/home.nix`.
 4. `just nix-darwin::switch` applies changes to `mac/nix-darwin/flake.nix`.
 
@@ -253,6 +243,10 @@ When modifying configurations:
 Screenshots are stored in `./tmp/`.
 
 ## Testing CLI Tool Configurations
+
+- Keep tmux test sessions alive until the sidebar setup hook runs.
+- For tests unrelated to tmux configuration, use an isolated server with `tmux -L <name> -f /dev/null`.
+- Stop the isolated server after verification.
 
 Before telling the user a CLI tool configuration is working, use VHS to take a screenshot and verify it yourself:
 
