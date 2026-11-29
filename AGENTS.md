@@ -143,6 +143,8 @@ just nix-full-upgrade
 
 ### Nix Darwin (macOS System Configuration)
 
+- Never run `activateSettings`.
+
 The nix-darwin configuration in `mac/nix-darwin/flake.nix` manages system-level macOS settings including dock preferences, finder settings, and system defaults.
 
 Edit nix-darwin configuration:
