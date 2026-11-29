@@ -160,7 +160,7 @@ ssh-keygen EMAIL:
 
 ssh-setup:
     #!/usr/bin/env nu
-    let keys = ["~/.ssh/minisforum" "~/.ssh/github"] | path expand
+    let keys = ["~/.ssh/minisforum" "~/.ssh/github", "~/.ssh/mini"] | path expand
     if (^uname) == "Darwin" {
       ^/usr/bin/ssh-add --apple-use-keychain ...$keys
     } else {
