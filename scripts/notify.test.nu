@@ -17,9 +17,15 @@ def notify-with-mock [status: string, flags: list<string>]: nothing -> record {
 }
 
 def test-notify-wrapper-delegates-from-any-working-directory []: nothing -> nothing {
-    let binary = ($env.HOME | path join dev dotfiles home .local bin ',notify')
-    cd /
-    let result = ^nu $binary invalid --title Title --message Message | complete
+    const WRAPPER = path self | path dirname | path dirname | path join home .local bin ',notify'
+    let root = mktemp --directory
+    let binary = ($root | path join ',notify')
+    ^ln -s $WRAPPER $binary
+    let result = with-env {HOME: $root} {
+        cd /
+        ^nu $binary invalid --title Title --message Message | complete
+    }
+    rm --permanent --recursive $root
     assert equal $result.exit_code 1
     assert str contains $result.stderr 'target must be mobile, desktop, or all'
 }

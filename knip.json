@@ -6,5 +6,6 @@
     "scripts/**/*.test.ts",
     "src/**/*.test.{ts,tsx}"
   ],
+  "ignoreBinaries": ["git-filter-repo"],
   "project": ["**/*.ts"]
 }

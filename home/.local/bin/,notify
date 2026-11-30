@@ -1,6 +1,1 @@
-#!/usr/bin/env nu
-
-# Send a notification to ntfy channels.
-def --wrapped main [...args: string]: nothing -> nothing { # Arguments passed to notify.nu.
-    ^nu ($env.HOME | path join dev dotfiles scripts notify.nu) ...$args
-}
+../../../scripts/notify.nu

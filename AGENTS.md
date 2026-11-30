@@ -8,7 +8,9 @@
 
 ## Custom Binaries
 
-- Prefix custom executable names in `home/.local/bin/` with `,` (for example `,kill-port`).
+- Keep custom implementations and their tests together in `scripts/`.
+- Use relative symlinks in `home/.local/bin/` for Stow entrypoints.
+- Prefix new custom executable names in `home/.local/bin/` with `,` (for example `,kill-port`).
 
 ## Layout and Stow
 
@@ -45,7 +47,7 @@ Edit files in this repository rather than through symlinks in `~/.config/` or `~
 - `just stow` picks the recipe for the current OS.
 - Stow excludes `home/.config/home-manager/`.
 - `mac/nix-darwin/` and `windows/` are not stowed.
-- `scripts/` holds bun and nushell scripts used by recipes
+- `scripts/` holds Bun and Nushell scripts for recipes and custom commands.
 
 ## Package Management Strategy
 
