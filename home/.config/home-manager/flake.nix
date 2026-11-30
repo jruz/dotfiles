@@ -20,6 +20,10 @@
       url = "github:jruz/agent-tool-check?ref=v0.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    chrome-cli = {
+      url = "github:jruz/chrome-cli?ref=v0.1.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     github-settings = {
       url = "github:jruz/github-settings?ref=v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -71,6 +75,7 @@
       rex,
       pi,
       agent-tool-check,
+      chrome-cli,
       github-settings,
       woodpecker-settings,
       codeberg-settings,
@@ -107,6 +112,7 @@
               rex
               pi
               agent-tool-check
+              chrome-cli
               github-settings
               woodpecker-settings
               codeberg-settings

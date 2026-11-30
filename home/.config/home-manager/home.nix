@@ -4,6 +4,7 @@
   unstable,
   claude,
   codex,
+  chrome-cli,
   herdr-core,
   devicehubctl,
   calendula,
@@ -141,6 +142,7 @@ in
         agent-tool-check.packages.${system}.default
 
         # PERSONAL PROJECTS -------
+        chrome-cli.packages.${system}.default
         github-settings.packages.${system}.default
         woodpecker-settings.packages.${system}.default
         codeberg-settings.packages.${system}.default
