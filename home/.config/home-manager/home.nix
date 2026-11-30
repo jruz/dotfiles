@@ -16,6 +16,7 @@
   claude-statusline,
   woodpecker-channel,
   template-sync,
+  plan,
   ager,
   git-add-lines,
   tree-sitter,
@@ -146,6 +147,7 @@ in
         claude-statusline.packages.${system}.default
         woodpecker-channel.packages.${system}.default
         template-sync.packages.${system}.default
+        plan.packages.${system}.default
         ager.packages.${system}.default
         git-add-lines.packages.${system}.default
 

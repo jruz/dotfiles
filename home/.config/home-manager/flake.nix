@@ -44,6 +44,10 @@
       url = "github:jruz/template-sync?ref=v0.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    plan = {
+      url = "github:jruz/plan?ref=v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ager = {
       url = "git+https://codeberg.org/jruz/ager?ref=refs/tags/v0.1.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -73,6 +77,7 @@
       claude-statusline,
       woodpecker-channel,
       template-sync,
+      plan,
       ager,
       git-add-lines,
       tree-sitter,
@@ -108,6 +113,7 @@
               claude-statusline
               woodpecker-channel
               template-sync
+              plan
               ager
               git-add-lines
               tree-sitter
