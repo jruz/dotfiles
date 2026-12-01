@@ -27,8 +27,8 @@ def run-codex [skill: path]: nothing -> string {
         --no-skills
         --skill $skill
         --no-prompt-templates
-        --model openai-codex/gpt-6-luna
-        --thinking high
+        --model openai-codex/gpt-6.1-terra
+        --thinking low
         $PROMPT)
 }
 
@@ -60,9 +60,9 @@ def run-gemini [skill: path]: nothing -> string {
 }
 
 def main [
-    --codex # commit through pi using luna
-    --claude # commit through claude using sonnet with medium effort (default)
-    --gemini # commit through pi using Gemini 3.5 Flash-Lite with medium thinking
+    --codex # commit through Codex
+    --claude # commit through Claude
+    --gemini # commit through Gemini
 ]: nothing -> nothing {
     if ([$codex $claude $gemini] | where $it | length) > 1 {
         log error "Pass only one of --codex, --claude or --gemini."
@@ -74,10 +74,8 @@ def main [
         run-claude $skill
     } else if $gemini {
         run-gemini $skill
-    } else if $codex {
-        run-codex $skill
     } else {
-        run-claude $skill
+        run-codex $skill
     }
     let result: record<status: string, message: string> = $output | from json
     let elapsed = (date now) - $start | format duration sec
