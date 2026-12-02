@@ -8,42 +8,42 @@ type Reply = { status: number; body: unknown };
 type Sent = { method: string; url: string; body: unknown; auth: string };
 
 const pr = {
-  number: 99,
-  title: "Original title",
-  state: "open",
-  head: { ref: "feature", label: "feature" },
   base: { ref: "main" },
-  merged: false,
-  labels: [{ id: 1, name: "feat", description: "Features" }],
-  html_url: "https://codeberg.org/test/repo/pulls/99",
   body: "Original body",
+  head: { label: "feature", ref: "feature" },
+  html_url: "https://codeberg.org/test/repo/pulls/99",
+  labels: [{ description: "Features", id: 1, name: "feat" }],
+  merged: false,
+  number: 99,
+  state: "open",
+  title: "Original title",
 };
 
 const labels = [
-  { id: 1, name: "feat", description: "Features" },
-  { id: 2, name: "refa", description: "Refactoring" },
+  { description: "Features", id: 1, name: "feat" },
+  { description: "Refactoring", id: 2, name: "refa" },
 ];
 
 const hook = {
+  active: true,
+  config: {
+    authorization_header: "fake-hook-authorization",
+    secret: "fake-hook-secret",
+    url: "https://ci.example.com/hook",
+  },
+  created_at: "2026-01-01T12:00:00Z",
+  events: ["push", "pull_request"],
   id: 10,
   type: "gitea",
-  active: true,
-  created_at: "2026-01-01T12:00:00Z",
   updated_at: "2026-10-01T12:00:00Z",
-  config: {
-    url: "https://ci.example.com/hook",
-    secret: "fake-hook-secret",
-    authorization_header: "fake-hook-authorization",
-  },
-  events: ["push", "pull_request"],
 };
 
 const page = "limit=50&page=1";
 
 const reviewer = (login: string, fullName: string) => ({
-  login,
-  full_name: fullName,
   email: `${login}@noreply.codeberg.org`,
+  full_name: fullName,
+  login,
 });
 
 const review = (
@@ -51,7 +51,7 @@ const review = (
   state: string,
   official: boolean,
   dismissed: boolean,
-) => ({ user, state, official, dismissed });
+) => ({ dismissed, official, state, user });
 
 const alice = reviewer("alice", "Alice Doe");
 const bob = reviewer("bob", "");
@@ -70,53 +70,63 @@ const reviews = [
 
 const routes: Record<string, Reply> = {
   [`GET ${API}/repos/test/repo`]: {
+    body: {
+      archived: false,
+      default_branch: "main",
+      default_delete_branch_after_merge: true,
+      has_releases: true,
+      private: false,
+    },
     status: 200,
-    body: { default_branch: "main", default_delete_branch_after_merge: true },
   },
-  [`GET ${API}/repos/test/repo/labels?${page}`]: { status: 200, body: labels },
-  [`GET ${API}/repos/test/repo/hooks?${page}`]: { status: 200, body: [hook] },
-  [`GET ${API}/repos/test/repo/pulls/99`]: { status: 200, body: pr },
-  [`GET ${API}/repos/test/repo/pulls?${page}`]: { status: 200, body: [pr] },
-  [`GET ${API}/repos/test/repo/pulls?state=open&${page}`]: {
+  [`PATCH ${API}/repos/test/repo`]: {
+    body: { archived: true, has_releases: true, private: true },
     status: 200,
-    body: [pr, { ...pr, number: 100, head: { ref: "other", label: "other" } }],
+  },
+  [`GET ${API}/repos/test/repo/labels?${page}`]: { body: labels, status: 200 },
+  [`GET ${API}/repos/test/repo/hooks?${page}`]: { body: [hook], status: 200 },
+  [`GET ${API}/repos/test/repo/pulls/99`]: { body: pr, status: 200 },
+  [`GET ${API}/repos/test/repo/pulls?${page}`]: { body: [pr], status: 200 },
+  [`GET ${API}/repos/test/repo/pulls?state=open&${page}`]: {
+    body: [pr, { ...pr, head: { label: "other", ref: "other" }, number: 100 }],
+    status: 200,
   },
   [`GET ${API}/repos/test/repo/pulls/3`]: {
-    status: 200,
     body: {
       ...pr,
+      head: { label: "old-feature", ref: "refs/pull/3/head" },
+      merged: true,
       number: 3,
       state: "closed",
-      merged: true,
-      head: { ref: "refs/pull/3/head", label: "old-feature" },
     },
+    status: 200,
   },
   [`GET ${API}/repos/test/repo/pulls/99/reviews?${page}`]: {
-    status: 200,
     body: reviews,
+    status: 200,
   },
   [`POST ${API}/repos/test/repo/pulls/99/merge`]: {
-    status: 200,
     body: undefined,
+    status: 200,
   },
-  [`GET ${API}/forbidden`]: { status: 403, body: { message: "Forbidden" } },
+  [`GET ${API}/forbidden`]: { body: { message: "Forbidden" }, status: 403 },
   [`POST ${API}/repos/test/repo/pulls`]: {
+    body: { ...pr, body: "New body", title: "New title" },
     status: 201,
-    body: { ...pr, title: "New title", body: "New body" },
   },
   [`PATCH ${API}/repos/test/repo/pulls/99`]: {
+    body: { ...pr, body: "New body", title: "Edited title" },
     status: 200,
-    body: { ...pr, title: "Edited title", body: "New body" },
   },
   [`PUT ${API}/repos/test/repo/issues/99/labels`]: {
-    status: 200,
     body: [labels[1]],
+    status: 200,
   },
-  [`DELETE ${API}/resource`]: { status: 204, body: undefined },
-  [`DELETE ${API}/repos/test/repo/hooks/10`]: { status: 204, body: undefined },
+  [`DELETE ${API}/resource`]: { body: undefined, status: 204 },
+  [`DELETE ${API}/repos/test/repo/hooks/10`]: { body: undefined, status: 204 },
   [`DELETE ${API}/repos/test/repo/hooks/11`]: {
-    status: 403,
     body: { message: "Forbidden" },
+    status: 403,
   },
 };
 
@@ -150,8 +160,8 @@ const replyOf = (reply: Reply): Response => {
 };
 
 const gitValues: Record<string, string> = {
-  "remote get-url origin": "ssh://git@codeberg.org/test/repo.git",
   "branch --show-current": "feature",
+  "remote get-url origin": "ssh://git@codeberg.org/test/repo.git",
 };
 
 const setup = (overrides: Partial<Deps>) => {
@@ -161,10 +171,10 @@ const setup = (overrides: Partial<Deps>) => {
     fetch: (url, init) => {
       const method = methodOf(init);
       sent.push({
+        auth: authOf(init),
+        body: parseSent(init.body),
         method,
         url,
-        body: parseSent(init.body),
-        auth: authOf(init),
       });
       const reply = routes[`${method} ${url}`];
       if (reply === undefined) throw new Error(`unexpected ${method} ${url}`);
@@ -177,15 +187,15 @@ const setup = (overrides: Partial<Deps>) => {
       if (value === undefined) throw new Error(`unexpected git ${command}`);
       return Promise.resolve(value);
     },
-    token: "fake-test-key",
-    readFile: (path) => Promise.resolve(`file ${path}`),
-    readStdin: () => Promise.resolve("New body"),
     log: (line) => {
       logs.push(line);
     },
+    readFile: (path) => Promise.resolve(`file ${path}`),
+    readStdin: () => Promise.resolve("New body"),
+    token: "fake-test-key",
     ...overrides,
   };
-  return { deps, sent, logs };
+  return { deps, logs, sent };
 };
 
 const failure = async (argv: string[], deps: Deps): Promise<string> => {
@@ -203,17 +213,54 @@ const json = async (argv: string[], deps: Deps): Promise<unknown> => {
 };
 
 describe("codeberg", () => {
+  test("repo view reports visibility, archive and release settings", async () => {
+    const { deps, sent } = setup({});
+    const viewed = await json(["repo", "view", "--repo", "test/repo"], deps);
+    expect(viewed).toEqual({ archived: false, private: false, releases: true });
+    expect(sent[0]?.url).toBe(`${API}/repos/test/repo`);
+  });
+
+  test("repo edit patches only requested settings", async () => {
+    const { deps, sent } = setup({});
+    const edited = await json(
+      [
+        "repo",
+        "edit",
+        "--repo",
+        "test/repo",
+        "--private",
+        "true",
+        "--archived",
+        "true",
+      ],
+      deps,
+    );
+    expect(edited).toEqual({ archived: true, private: true, releases: true });
+    expect(sent[0]?.method).toBe("PATCH");
+    expect(sent[0]?.body).toEqual({ archived: true, private: true });
+  });
+
+  test("repo edit requires a setting", async () => {
+    const { deps, sent } = setup({});
+    const message = await failure(
+      ["repo", "edit", "--repo", "test/repo"],
+      deps,
+    );
+    expect(message).toBe("specify --private and/or --archived");
+    expect(sent).toEqual([]);
+  });
+
   test("pr list returns summaries", async () => {
     const { deps } = setup({});
     const listed = await json(["pr", "list", "--repo", "test/repo"], deps);
     expect(listed).toEqual([
       {
-        number: 99,
-        title: "Original title",
-        state: "open",
-        head: "feature",
         base: "main",
+        head: "feature",
         labels: ["feat"],
+        number: 99,
+        state: "open",
+        title: "Original title",
         url: "https://codeberg.org/test/repo/pulls/99",
       },
     ]);
@@ -231,12 +278,12 @@ describe("codeberg", () => {
     const { deps, logs } = setup({});
     const viewed = await run(["pr", "view", "99"], deps);
     const expected = [
-      "number: 99",
-      "title: Original title",
-      "state: open",
-      "head: feature",
       "base: main",
+      "head: feature",
       "labels: feat",
+      "number: 99",
+      "state: open",
+      "title: Original title",
       "url: https://codeberg.org/test/repo/pulls/99",
       "body: Original body",
     ].join("\n");
@@ -247,7 +294,7 @@ describe("codeberg", () => {
   test("pr view shows merged PRs by branch name", async () => {
     const { deps } = setup({});
     const viewed = await json(["pr", "view", "3"], deps);
-    expect(viewed).toMatchObject({ state: "merged", head: "old-feature" });
+    expect(viewed).toMatchObject({ head: "old-feature", state: "merged" });
   });
 
   test("pr view resolves the current branch PR", async () => {
@@ -273,17 +320,17 @@ describe("codeberg", () => {
     const { deps } = setup({});
     const listed = await run(["labels"], deps);
     const expected = [
-      "id: 1\nname: feat\ndescription: Features",
-      "id: 2\nname: refa\ndescription: Refactoring",
+      "description: Features\nid: 1\nname: feat",
+      "description: Refactoring\nid: 2\nname: refa",
     ].join("\n\n");
     expect(listed).toBe(expected);
   });
 
   test("labels follows pagination", async () => {
     const full = Array.from({ length: 50 }, (_, id) => ({
+      description: "",
       id,
       name: `label-${id}`,
-      description: "",
     }));
     const { deps } = setup({
       fetch: (url) => {
@@ -300,13 +347,13 @@ describe("codeberg", () => {
     const { deps, sent } = setup({});
     const output = await run(["webhooks"], deps);
     const expected = [
-      "id: 10",
-      "type: gitea",
       "active: true",
       "created_at: 2026-01-01T12:00:00Z",
+      "events: push, pull_request",
+      "id: 10",
+      "type: gitea",
       "updated_at: 2026-10-01T12:00:00Z",
       "url: https://ci.example.com/hook",
-      "events: push, pull_request",
     ].join("\n");
     expect(output).toBe(expected);
     expect(sent[0]?.url).toBe(`${API}/repos/test/repo/hooks?${page}`);
@@ -318,13 +365,13 @@ describe("codeberg", () => {
     const parsed = parse(output);
     expect(parsed).toEqual([
       {
-        id: 10,
-        type: "gitea",
         active: true,
         created_at: "2026-01-01T12:00:00Z",
+        events: ["push", "pull_request"],
+        id: 10,
+        type: "gitea",
         updated_at: "2026-10-01T12:00:00Z",
         url: "https://ci.example.com/hook",
-        events: ["push", "pull_request"],
       },
     ]);
     const rendered = [output, ...logs].join("\n");
@@ -349,7 +396,7 @@ describe("codeberg", () => {
         urls.push(url);
         const body = url.endsWith("page=1")
           ? full
-          : [{ ...hook, id: 50, active: false }];
+          : [{ ...hook, active: false, id: 50 }];
         const response = Response.json(body);
         return Promise.resolve(response);
       },
@@ -357,13 +404,13 @@ describe("codeberg", () => {
     const listed = await json(["webhooks"], deps);
     expect(listed).toHaveLength(51);
     expect(listed).toContainEqual({
-      id: 50,
-      type: "gitea",
       active: false,
       created_at: "2026-01-01T12:00:00Z",
+      events: ["push", "pull_request"],
+      id: 50,
+      type: "gitea",
       updated_at: "2026-10-01T12:00:00Z",
       url: "https://ci.example.com/hook",
-      events: ["push", "pull_request"],
     });
     expect(urls).toEqual([
       `${API}/repos/test/repo/hooks?limit=50&page=1`,
@@ -408,9 +455,9 @@ describe("codeberg", () => {
     expect(deleted).toEqual({ id: 10, repo: "test/repo", state: "deleted" });
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({
+      body: undefined,
       method: "DELETE",
       url: `${API}/repos/test/repo/hooks/10`,
-      body: undefined,
     });
   });
 
@@ -464,13 +511,13 @@ describe("codeberg", () => {
       ["pr", "create", "New title", "--body-file", "-", "--label", "feat"],
       deps,
     );
-    expect(created).toMatchObject({ title: "New title", labels: ["feat"] });
+    expect(created).toMatchObject({ labels: ["feat"], title: "New title" });
     expect(sent.at(-1)?.body).toEqual({
-      title: "New title",
-      head: "feature",
       base: "main",
       body: "New body",
+      head: "feature",
       labels: [1],
+      title: "New title",
     });
   });
 
@@ -501,16 +548,16 @@ describe("codeberg", () => {
       [...argv, "--body-file", "-", "--label", "refa"],
       deps,
     );
-    expect(edited).toMatchObject({ title: "Edited title", labels: ["refa"] });
+    expect(edited).toMatchObject({ labels: ["refa"], title: "Edited title" });
     const patch = sent.find((request) => request.method === "PATCH");
-    expect(patch?.body).toEqual({ title: "Edited title", body: "New body" });
+    expect(patch?.body).toEqual({ body: "New body", title: "Edited title" });
     expect(sent.at(-1)?.body).toEqual({ labels: [2] });
   });
 
   test("pr edit with only a label reads the PR", async () => {
     const { deps, sent } = setup({});
     const edited = await json(["pr", "edit", "99", "--label", "refa"], deps);
-    expect(edited).toMatchObject({ title: "Original title", labels: ["refa"] });
+    expect(edited).toMatchObject({ labels: ["refa"], title: "Original title" });
     const patched = sent.some((request) => request.method === "PATCH");
     expect(patched).toBe(false);
   });
@@ -537,12 +584,12 @@ describe("codeberg", () => {
     expect(merge?.url).toBe(`${API}/repos/test/repo/pulls/99/merge`);
     expect(merge?.body).toEqual({
       Do: "squash",
-      MergeTitleField: "Original title (#99)",
       MergeMessageField: [
         "Reviewed-on: https://codeberg.org/test/repo/pulls/99",
         "Reviewed-by: Alice Doe <alice@noreply.codeberg.org>",
         "Reviewed-by: bob <bob@noreply.codeberg.org>",
       ].join("\n"),
+      MergeTitleField: "Original title (#99)",
       delete_branch_after_merge: true,
     });
   });
@@ -564,8 +611,8 @@ describe("codeberg", () => {
     const parsed = parse(posted);
     expect(parsed).toMatchObject({ title: "New title" });
     expect(sent[0]).toMatchObject({
-      method: "POST",
       auth: "token fake-test-key",
+      method: "POST",
     });
   });
 
@@ -630,10 +677,21 @@ describe("codeberg", () => {
     "https://codeberg.org/test/repo",
     "ssh://git@codeberg.org/test/repo",
     "ssh://codeberg.org/test/repo.git",
+    "git@github.com:test/repo.git",
+    "https://gitlab.example.com/test/repo.git",
+    "ssh://user@git.example.com:2222/test/repo.git",
   ])("origin %s resolves the repository", async (origin) => {
     const { deps, sent } = setup({ git: () => Promise.resolve(origin) });
     await run(["labels"], deps);
     expect(sent[0]?.url).toBe(`${API}/repos/test/repo/labels?${page}`);
+  });
+
+  test("invalid origins fail clearly", async () => {
+    const { deps } = setup({ git: () => Promise.resolve("invalid") });
+    const message = await failure(["labels"], deps);
+    expect(message).toBe(
+      "resolve repository: cannot extract owner/repo from origin 'invalid'",
+    );
   });
 
   test("verbose logs steps without the token", async () => {
@@ -647,6 +705,7 @@ describe("codeberg", () => {
   test("help lists every flag of a command", async () => {
     const { deps } = setup({});
     const help = await run(["pr", "create", "--help"], deps);
+    expect(help).toContain("detected from any Git origin");
     const flags = ["body-file", "label", "repo", "base", "head", "json"];
     [...flags, "verbose"].forEach((flag) => {
       expect(help).toContain(`--${flag}`);

@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { parseArgs } from "node:util";
+import { z } from "zod";
 import { log } from "./lib/log.ts";
 import { output } from "./lib/output.ts";
 
@@ -9,7 +10,7 @@ const API = "https://codeberg.org/api/v1";
 const PAGE_SIZE = 50;
 const METHODS: Method[] = ["GET", "POST", "PATCH", "PUT", "DELETE"];
 const ORIGIN =
-  /^(?:ssh:\/\/(?:git@)?codeberg\.org\/|git@codeberg\.org:|https:\/\/codeberg\.org\/)(?<slug>[^/]+\/[^/]+?)(?:\.git)?$/;
+  /^(?:(?:ssh|https?):\/\/(?:[^/@]+@)?[^/]+\/|[^/@:]+@[^/:]+:)(?<slug>[^/]+\/[^/]+?)(?:\.git)?$/;
 const SLUG = /^[\w.-]+\/[\w.-]+$/;
 
 export type Deps = {
@@ -34,6 +35,8 @@ type Options = {
   base: string | undefined;
   head: string | undefined;
   method: string | undefined;
+  privateState: string | undefined;
+  archivedState: string | undefined;
   json: boolean;
   verbose: boolean;
   help: boolean;
@@ -66,6 +69,20 @@ type Summary = {
   labels: string[];
   url: string;
 };
+
+type RepositoryStatus = z.infer<typeof RepositoryStatusSchema>;
+
+const RepositoryStatusSchema = z
+  .object({
+    archived: z.boolean(),
+    has_releases: z.boolean(),
+    private: z.boolean(),
+  })
+  .readonly();
+
+const BooleanOptionSchema = z
+  .enum(["true", "false"])
+  .transform((value) => value === "true");
 
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
@@ -145,9 +162,9 @@ const parseJson = (raw: string, source: string): unknown => {
 };
 
 const toLabel = (value: unknown): Label => ({
+  description: text(value, "description"),
   id: integer(value, "id"),
   name: text(value, "name"),
-  description: text(value, "description"),
 });
 
 const labelNames = (value: unknown): string[] =>
@@ -171,13 +188,13 @@ const toWebhook = (value: unknown): Row => {
   const url = text(config, "url");
   const events = property(value, "events");
   return {
-    id: integer(value, "id"),
-    type: text(value, "type"),
     active: boolean(value, "active"),
     created_at: text(value, "created_at"),
+    events: webhookEvents(events),
+    id: integer(value, "id"),
+    type: text(value, "type"),
     updated_at: text(value, "updated_at"),
     url: webhookUrl(url),
-    events: webhookEvents(events),
   };
 };
 
@@ -197,12 +214,12 @@ const stateOf = (pr: unknown): string =>
 const toSummary = (pr: unknown): Summary => {
   const labels = property(pr, "labels");
   return {
-    number: integer(pr, "number"),
-    title: text(pr, "title"),
-    state: stateOf(pr),
-    head: headLabel(pr),
     base: refOf(pr, "base"),
+    head: headLabel(pr),
     labels: labelNames(labels),
+    number: integer(pr, "number"),
+    state: stateOf(pr),
+    title: text(pr, "title"),
     url: text(pr, "html_url"),
   };
 };
@@ -246,19 +263,19 @@ const request = (
   endpoint: string,
   body: unknown,
 ): Promise<unknown> =>
-  step(context, "request", { method, endpoint }, async () => {
+  step(context, "request", { endpoint, method }, async () => {
     if (method === "GET" && body !== undefined) {
       throw new Error("GET requests cannot have a body");
     }
     const token = requireToken(context.deps.token);
     const url = urlOf(endpoint);
     const response = await context.deps.fetch(url, {
-      method,
+      body: body === undefined ? null : JSON.stringify(body),
       headers: {
         Authorization: `token ${token}`,
         "Content-Type": "application/json",
       },
-      body: body === undefined ? null : JSON.stringify(body),
+      method,
       redirect: "error",
     });
     const raw = await response.text();
@@ -303,7 +320,7 @@ const originSlug = async (context: Context): Promise<string> => {
   const url = await context.deps.git(["remote", "get-url", "origin"]);
   const slug = ORIGIN.exec(url)?.groups?.["slug"];
   if (slug === undefined) {
-    throw new Error(`origin '${url}' is not a Codeberg repository`);
+    throw new Error(`cannot extract owner/repo from origin '${url}'`);
   }
   return slug;
 };
@@ -345,7 +362,7 @@ const currentPr = (context: Context, slug: string): Promise<number> =>
   });
 
 const labelId = (context: Context, slug: string, name: string) =>
-  step(context, "resolve label", { slug, name }, async () => {
+  step(context, "resolve label", { name, slug }, async () => {
     const found = await listAll(context, `repos/${slug}/labels`);
     const label = found.map(toLabel).find((each) => each.name === name);
     if (label === undefined) {
@@ -371,17 +388,19 @@ const enabled = (values: Values, name: string): boolean =>
   values[name] === true;
 
 const toOptions = (values: Values): Options => ({
+  archivedState: option(values, "archived"),
+  base: option(values, "base"),
+  bodyFile: option(values, "body-file"),
+  head: option(values, "head"),
+  help: enabled(values, "help"),
+  json: enabled(values, "json"),
+  label: option(values, "label"),
+  method: option(values, "method"),
+  privateState: option(values, "private"),
   repo: option(values, "repo"),
   state: option(values, "state"),
   title: option(values, "title"),
-  bodyFile: option(values, "body-file"),
-  label: option(values, "label"),
-  base: option(values, "base"),
-  head: option(values, "head"),
-  method: option(values, "method"),
-  json: enabled(values, "json"),
   verbose: enabled(values, "verbose"),
-  help: enabled(values, "help"),
 });
 
 const required = (value: string | undefined, name: string): string => {
@@ -436,6 +455,40 @@ const runApi = async (context: Context, input: Input): Promise<string> => {
   const method = methodOf(input.options.method, body);
   const response = await request(context, method, endpoint, body);
   return response === undefined ? "" : JSON.stringify(response, null, 2);
+};
+
+const runRepoView = async (context: Context, input: Input): Promise<string> => {
+  const slug = await repository(context, input.options.repo);
+  const response = await get(context, `repos/${slug}`);
+  const status: RepositoryStatus = RepositoryStatusSchema.parse(response);
+  const row = {
+    archived: status.archived,
+    private: status.private,
+    releases: status.has_releases,
+  };
+  return render(row, input.options.json);
+};
+
+const runRepoEdit = async (context: Context, input: Input): Promise<string> => {
+  const slug = await repository(context, input.options.repo);
+  const body: Record<string, boolean> = {};
+  if (input.options.privateState !== undefined) {
+    body["private"] = BooleanOptionSchema.parse(input.options.privateState);
+  }
+  if (input.options.archivedState !== undefined) {
+    body["archived"] = BooleanOptionSchema.parse(input.options.archivedState);
+  }
+  if (Object.keys(body).length === 0) {
+    throw new Error("specify --private and/or --archived");
+  }
+  const response = await request(context, "PATCH", `repos/${slug}`, body);
+  const status: RepositoryStatus = RepositoryStatusSchema.parse(response);
+  const row = {
+    archived: status.archived,
+    private: status.private,
+    releases: status.has_releases,
+  };
+  return render(row, input.options.json);
 };
 
 const runLabels = async (context: Context, input: Input): Promise<string> => {
@@ -498,11 +551,11 @@ const runPrCreate = async (context: Context, input: Input): Promise<string> => {
   const head = input.options.head ?? (await currentBranch(context));
   const base = input.options.base ?? (await defaultBranch(context, slug));
   const payload = {
-    title,
-    head,
     base,
     body: await readBody(context, bodyFile),
+    head,
     labels: [await labelId(context, slug, label)],
+    title,
   };
   const created = await request(
     context,
@@ -625,8 +678,8 @@ const runPrMerge = async (context: Context, input: Input): Promise<string> => {
   const repo = await get(context, `repos/${slug}`);
   const payload = {
     Do: "squash",
-    MergeTitleField: `${text(pr, "title")} (#${index})`,
     MergeMessageField: await squashMessage(context, slug, index, pr),
+    MergeTitleField: `${text(pr, "title")} (#${index})`,
     delete_branch_after_merge: boolean(
       repo,
       "default_delete_branch_after_merge",
@@ -639,120 +692,139 @@ const runPrMerge = async (context: Context, input: Input): Promise<string> => {
 };
 
 const REPO: Flag = {
+  description: "Codeberg owner/repo, detected from any Git origin when omitted",
   type: "string",
-  description: "owner/repo, detected from origin when omitted",
 };
 
-const JSON_OUTPUT: Flag = { type: "boolean", description: "output JSON" };
+const JSON_OUTPUT: Flag = { description: "output JSON", type: "boolean" };
 
 const BODY_FILE: Flag = {
-  type: "string",
   description: "markdown file with the PR body, - reads stdin",
+  type: "string",
 };
 
 const COMMON: Record<string, Flag> = {
-  verbose: { type: "boolean", description: "log steps to stderr" },
-  help: { type: "boolean", description: "show this help" },
+  help: { description: "show this help", type: "boolean" },
+  verbose: { description: "log steps to stderr", type: "boolean" },
 };
 
 const COMMANDS: Command[] = [
   {
-    name: "api",
-    usage: "api <endpoint>",
-    positionals: 1,
     flags: {
-      method: {
-        type: "string",
-        description: "GET, POST, PATCH, PUT or DELETE; GET or POST by body",
-      },
       "body-file": {
-        type: "string",
         description: "JSON request body file, - reads stdin",
+        type: "string",
+      },
+      method: {
+        description: "GET, POST, PATCH, PUT or DELETE; GET or POST by body",
+        type: "string",
       },
     },
+    name: "api",
+    positionals: 1,
     run: runApi,
+    usage: "api <endpoint>",
   },
   {
+    flags: { json: JSON_OUTPUT, repo: REPO },
+    name: "repo view",
+    positionals: 0,
+    run: runRepoView,
+    usage: "repo view",
+  },
+  {
+    flags: {
+      archived: { description: "set archive state", type: "string" },
+      json: JSON_OUTPUT,
+      private: { description: "set repository privacy", type: "string" },
+      repo: REPO,
+    },
+    name: "repo edit",
+    positionals: 0,
+    run: runRepoEdit,
+    usage: "repo edit --private <true|false> --archived <true|false>",
+  },
+  {
+    flags: { json: JSON_OUTPUT, repo: REPO },
     name: "labels",
-    usage: "labels",
     positionals: 0,
-    flags: { repo: REPO, json: JSON_OUTPUT },
     run: runLabels,
+    usage: "labels",
   },
   {
+    flags: { json: JSON_OUTPUT, repo: REPO },
     name: "webhooks delete",
-    usage: "webhooks delete <id>",
     positionals: 1,
-    flags: { repo: REPO, json: JSON_OUTPUT },
     run: runWebhookDelete,
+    usage: "webhooks delete <id>",
   },
   {
+    flags: { json: JSON_OUTPUT, repo: REPO },
     name: "webhooks",
-    usage: "webhooks",
     positionals: 0,
-    flags: { repo: REPO, json: JSON_OUTPUT },
     run: runWebhooks,
+    usage: "webhooks",
   },
   {
+    flags: {
+      json: JSON_OUTPUT,
+      repo: REPO,
+      state: { description: "open, closed or all", type: "string" },
+    },
     name: "pr list",
-    usage: "pr list",
     positionals: 0,
-    flags: {
-      repo: REPO,
-      state: { type: "string", description: "open, closed or all" },
-      json: JSON_OUTPUT,
-    },
     run: runPrList,
+    usage: "pr list",
   },
   {
+    flags: { json: JSON_OUTPUT, repo: REPO },
     name: "pr view",
-    usage: "pr view [number]",
     positionals: 1,
-    flags: { repo: REPO, json: JSON_OUTPUT },
     run: runPrView,
+    usage: "pr view [number]",
   },
   {
-    name: "pr create",
-    usage: "pr create <title> --body-file <file> --label <label>",
-    positionals: 1,
     flags: {
-      "body-file": BODY_FILE,
-      label: { type: "string", description: "existing label name" },
-      repo: REPO,
       base: {
-        type: "string",
         description: "target branch, repo default branch when omitted",
-      },
-      head: {
         type: "string",
+      },
+      "body-file": BODY_FILE,
+      head: {
         description: "source branch, current branch when omitted",
+        type: "string",
       },
       json: JSON_OUTPUT,
+      label: { description: "existing label name", type: "string" },
+      repo: REPO,
     },
+    name: "pr create",
+    positionals: 1,
     run: runPrCreate,
+    usage: "pr create <title> --body-file <file> --label <label>",
   },
   {
-    name: "pr edit",
-    usage: "pr edit [number]",
-    positionals: 1,
     flags: {
-      title: { type: "string", description: "new PR title" },
       "body-file": BODY_FILE,
+      json: JSON_OUTPUT,
       label: {
-        type: "string",
         description: "existing label name, replaces current labels",
+        type: "string",
       },
       repo: REPO,
-      json: JSON_OUTPUT,
+      title: { description: "new PR title", type: "string" },
     },
+    name: "pr edit",
+    positionals: 1,
     run: runPrEdit,
+    usage: "pr edit [number]",
   },
   {
+    flags: { json: JSON_OUTPUT, repo: REPO },
     name: "pr merge",
-    usage: "pr merge [number]",
     positionals: 1,
-    flags: { repo: REPO, json: JSON_OUTPUT },
     run: runPrMerge,
+    usage: "pr merge [number]",
   },
 ];
 
@@ -808,15 +880,15 @@ const parseInput = (command: Command, argv: string[]): Input => {
   const args = argv.slice(wordsOf(command).length);
   const options = optionsConfig(command);
   const { values, positionals } = parseArgs({
+    allowPositionals: true,
     args,
     options,
     strict: true,
-    allowPositionals: true,
   });
   if (positionals.length > command.positionals) {
     throw new Error(`unexpected argument '${positionals.join(" ")}'`);
   }
-  return { positionals, options: toOptions(values) };
+  return { options: toOptions(values), positionals };
 };
 
 const isHelp = (argv: string[]): boolean =>
@@ -832,7 +904,7 @@ export const run = async (argv: string[], deps: Deps): Promise<string> => {
 };
 
 const git = async (args: string[]): Promise<string> => {
-  const child = Bun.spawn(["git", ...args], { stdout: "pipe", stderr: "pipe" });
+  const child = Bun.spawn(["git", ...args], { stderr: "pipe", stdout: "pipe" });
   const [stdout, stderr, code] = await Promise.all([
     new Response(child.stdout).text(),
     new Response(child.stderr).text(),
@@ -846,10 +918,10 @@ const main = async (): Promise<void> => {
   const deps: Deps = {
     fetch: (url, init) => fetch(url, init),
     git,
-    token: Bun.env["CODEBERG_TOKEN"],
+    log: log.info,
     readFile: (path) => Bun.file(path).text(),
     readStdin: () => Bun.stdin.text(),
-    log: log.info,
+    token: Bun.env["CODEBERG_TOKEN"],
   };
   const argv = Bun.argv.slice(2);
   try {
