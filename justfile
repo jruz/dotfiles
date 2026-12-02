@@ -20,7 +20,7 @@ check:
       lua-check \
       nushell::check \
       ts::check \
-      bun::check
+      bun::test
 
 env-keys:
     nu scripts/env-keys.nu home/.env
@@ -30,7 +30,8 @@ setup:
 
 test:
     just bun::test
-    just ts::oxlint-rules-check
+    just ts::test
+    sandbox pnpm run oxlint-rules-check
     just nushell::test
     just nix-package-update-test
 
@@ -305,3 +306,6 @@ zellij-generate-mac:
 
 zellij-generate-mini:
     sandbox bun run scripts/zellij-generate-layout.ts --name mini
+
+git-hooks:
+    git config --local core.hooksPath .githooks

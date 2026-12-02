@@ -90,3 +90,7 @@ Settings > Privacy & Security > Accessibility
 ### Windows
 
 - Install [AutoHotkey](https://www.autohotkey.com) and remap Ctrl+Tab with script in `dev\dotfiles\windows\AutoHotkey`
+
+## License
+
+Licensed under the EUPL.

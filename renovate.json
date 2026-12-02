@@ -48,6 +48,7 @@
       "transformTemplates": ["{\"releases\": [{\"version\": version}]}"]
     }
   },
+  "rebaseWhen": "behind-base-branch",
   "rangeStrategy": "pin",
   "semanticCommits": "disabled",
   "commitMessagePrefix": "[deps] {{{depName}}}:",

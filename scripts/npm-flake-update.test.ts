@@ -6,11 +6,11 @@ import {
 import { readCurrentVersion, updateFlake } from "./npm-flake-update.ts";
 
 const config: NpmConfig = {
+  distTag: "next",
   kind: "npm",
   name: "Example",
-  path: "example/flake.nix",
   packageName: "@example/tool",
-  distTag: "next",
+  path: "example/flake.nix",
   repository: "example/tool.nix",
   tagPrefix: "release-",
 };

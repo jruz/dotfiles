@@ -1,0 +1,10 @@
+{
+  "review": [
+    ".oxfmtrc.json",
+    ".woodpecker/check.yml",
+    "flake.nix",
+    "renovate.json"
+  ],
+  "revision": "8a113c18b2bc72fdb9c83135a07d19283aa7626e",
+  "template": "jruz/template-ts"
+}

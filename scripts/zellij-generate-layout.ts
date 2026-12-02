@@ -33,8 +33,8 @@ const tabNameFromPath = (path: string): string => {
 };
 
 const toTab = (path: string): Tab => ({
-  path,
   name: tabNameFromPath(path),
+  path,
 });
 
 const quotedValue = (v: string | number | boolean): Value => {
@@ -185,17 +185,17 @@ const bottomBarPlugin = (): Node =>
 
 const defaultTabTemplate = (): Node =>
   kdlNode("default_tab_template", {}, [
-    kdlNode("pane", { size: 1, borderless: true }, [topBarPlugin()]),
+    kdlNode("pane", { borderless: true, size: 1 }, [topBarPlugin()]),
     kdlNode("pane", { split_direction: "vertical" }, [
       kdlNode("pane", {}, [bare("children")]),
     ]),
-    kdlNode("pane", { size: 1, borderless: true }, [bottomBarPlugin()]),
+    kdlNode("pane", { borderless: true, size: 1 }, [bottomBarPlugin()]),
   ]);
 
 const generateTab = (tab: Tab, idx: number): Node => {
   const props: Record<string, string | number | boolean> = {
-    name: tab.name,
     cwd: tab.path,
+    name: tab.name,
   };
   if (idx === 0) {
     props["focus"] = true;

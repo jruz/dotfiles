@@ -22,7 +22,7 @@ const readFixture = (path: string) => {
 
 const removeFixture = (fixture: string) => {
   try {
-    rmSync(fixture, { recursive: true, force: true });
+    rmSync(fixture, { force: true, recursive: true });
   } catch (error: unknown) {
     throw new Error("failed to remove test fixture", { cause: error });
   }
@@ -49,7 +49,7 @@ const setup = () => {
       "#!/bin/sh\nprintf '%s\\0' \"$@\" > \"$ARGS_FILE\"\nprintf 'fake stdout'\nprintf 'fake stderr' >&2\nexit 17\n";
     writeFileSync(sops, script);
     chmodSync(sops, 0o755);
-    return { root, bin, home, argsFile };
+    return { argsFile, bin, home, root };
   } catch (error: unknown) {
     throw new Error("failed to create test fixture", { cause: error });
   }

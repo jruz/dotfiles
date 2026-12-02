@@ -13,7 +13,12 @@ check:
         --no-global \
         renovate.json
 
+[private]
+dry-run-log-directory:
+    mkdir -p tmp
+
 dry-run:
+    just --justfile {{ justfile() }} renovate::dry-run-log-directory
     RENOVATE_GITHUB_COM_TOKEN="${GITHUB_TOKEN:?GITHUB_TOKEN is not set}" \
     docker run \
         --rm \

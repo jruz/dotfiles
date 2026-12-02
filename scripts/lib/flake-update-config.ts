@@ -7,9 +7,9 @@ const CommonSchema = z.object({
 });
 
 const NpmSchema = CommonSchema.extend({
+  distTag: z.string().min(1),
   kind: z.literal("npm"),
   packageName: z.string().min(1),
-  distTag: z.string().min(1),
   repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
   tagPrefix: z.string(),
 }).readonly();

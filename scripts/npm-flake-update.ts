@@ -62,7 +62,7 @@ const prepareUpdate = async () => {
   const content = await readFile(path, "utf-8");
   const current = readCurrentVersion(content, config);
   const latest = await fetchLatestVersion(config);
-  return { config, path, content, current, latest };
+  return { config, content, current, latest, path };
 };
 
 const main = async (): Promise<void> => {

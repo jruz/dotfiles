@@ -15,6 +15,6 @@ const home = homedir();
 const secrets = join(home, ".config", "secrets", "secrets.sops.yaml");
 const result = Bun.spawnSync(
   ["sops", "exec-env", "--same-process", secrets, `exec ${invocation}`],
-  { stdin: "inherit", stdout: "inherit", stderr: "inherit" },
+  { stderr: "inherit", stdin: "inherit", stdout: "inherit" },
 );
 process.exit(result.exitCode);

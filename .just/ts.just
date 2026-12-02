@@ -4,7 +4,10 @@ check:
     sandbox pnpm run \
       --parallel \
       --no-bail \
-      '/^(knip|oxfmt|oxlint|tsc)-.*check$/'
+      '/-check$/'
+
+test:
+    just ts::oxlint-rules-test
 
 fix:
     just ts::oxlint-fix
@@ -44,11 +47,8 @@ oxlint-check:
 oxlint-fix:
     sandbox pnpm exec oxlint --config .oxlintrc.json --fix .
 
-oxlint-rules-check:
-    sandbox pnpm run oxlint-rules-check
-
-skill-check:
-    bun "$HOME/.pi/agent/skills/typescript/skill-check/main.ts"
+oxlint-rules-test:
+    sandbox node --test .oxlint/base/*.test.ts
 
 tsc-check:
     sandbox pnpm run tsc-check

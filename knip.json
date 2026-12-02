@@ -7,5 +7,5 @@
     "src/**/*.test.{ts,tsx}"
   ],
   "ignoreBinaries": ["git-filter-repo"],
-  "project": ["**/*.ts"]
+  "project": ["**/*.ts!", ".oxlint/**/*.ts", "scripts/lib/log.ts"]
 }

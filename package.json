@@ -1,5 +1,8 @@
 {
   "name": "dotfiles",
+  "private": true,
+  "license": "EUPL-1.2+",
+  "type": "module",
   "scripts": {
     "knip-check": "knip",
     "knip-production-check": "knip --production",
@@ -8,26 +11,24 @@
     "oxlint-rules-check": "node --test .oxlint/*.test.ts",
     "tsc-check": "tsc"
   },
-  "devDependencies": {
-    "@oxlint/plugins": "1.90.0",
-    "@tsconfig/strictest": "2.0.9",
-    "@types/bun": "1.4.4",
-    "knip": "6.46.1",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
-    "typescript": "7.0.2"
-  },
-  "private": true,
-  "type": "module",
-  "engines": {
-    "bun": "1.4.5",
-    "node": "26.13.1",
-    "pnpm": "12.22.0"
-  },
   "dependencies": {
     "@bgotink/kdl": "0.4.2",
     "yaml": "2.9.1",
     "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.93.0",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/bun": "1.4.5",
+    "knip": "6.48.0",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.93.0",
+    "oxlint-tsgolint": "7.0.2007",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "bun": "1.4.5",
+    "node": "26.13.1",
+    "pnpm": "12.21.0"
   }
 }

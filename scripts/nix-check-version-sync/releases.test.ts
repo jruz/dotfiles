@@ -28,7 +28,7 @@ test("uses root nixpkgs as the release reference without a hardcoded target", ()
     },
   ];
   const result = checkReleaseSync(root, inputs);
-  expect(result).toEqual({ success: true, data: "27.11" });
+  expect(result).toEqual({ data: "27.11", success: true });
 });
 
 test("returns typed mismatches for every divergent input", () => {
@@ -52,30 +52,30 @@ test("returns typed mismatches for every divergent input", () => {
   ];
   const result = checkReleaseSync(root, inputs);
   expect(result).toEqual({
-    success: false,
     error: [
       {
+        actual: "26.05",
         code: "release-mismatch",
+        expected: "27.11",
         file: "home/flake.nix",
         input: "nixpkgs",
-        expected: "27.11",
-        actual: "26.05",
       },
       {
+        actual: "26.05",
         code: "release-mismatch",
+        expected: "27.11",
         file: "home/flake.nix",
         input: "home-manager",
-        expected: "27.11",
-        actual: "26.05",
       },
       {
+        actual: "26.05",
         code: "release-mismatch",
+        expected: "27.11",
         file: "mac/flake.nix",
         input: "nix-darwin",
-        expected: "27.11",
-        actual: "26.05",
       },
     ],
+    success: false,
   });
 });
 
@@ -86,8 +86,8 @@ test("fails clearly when the root reference is not a release", () => {
   };
   const result = checkReleaseSync(unstable, []);
   expect(result).toEqual({
-    success: false,
     error: [{ code: "release-not-found", file: "flake.nix", input: "nixpkgs" }],
+    success: false,
   });
 });
 
@@ -96,7 +96,6 @@ test("reports missing release declarations instead of assuming a version", () =>
     { file: "home/flake.nix", name: "home-manager", source: "{}" },
   ]);
   expect(result).toEqual({
-    success: false,
     error: [
       {
         code: "release-not-found",
@@ -104,6 +103,7 @@ test("reports missing release declarations instead of assuming a version", () =>
         input: "home-manager",
       },
     ],
+    success: false,
   });
 });
 
@@ -115,7 +115,7 @@ test("handles whitespace around declarations", () => {
       source: 'nixpkgs.url\n  =\n  "github:NixOS/nixpkgs/nixos-27.11";',
     },
   ]);
-  expect(result).toEqual({ success: true, data: "27.11" });
+  expect(result).toEqual({ data: "27.11", success: true });
 });
 
 test("formats typed failures without changing their codes", () => {
@@ -125,11 +125,11 @@ test("formats typed failures without changing their codes", () => {
     input: "home-manager",
   });
   const mismatch = formatReleaseFailure({
+    actual: "26.05",
     code: "release-mismatch",
+    expected: "27.11",
     file: "mac/flake.nix",
     input: "nix-darwin",
-    expected: "27.11",
-    actual: "26.05",
   });
   expect(missing).toBe("release not found: home/flake.nix (home-manager)");
   expect(mismatch).toBe(

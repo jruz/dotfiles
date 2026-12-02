@@ -23,7 +23,7 @@ const readFixture = (path: string) => {
 
 const removeFixture = (fixture: string) => {
   try {
-    rmSync(fixture, { recursive: true, force: true });
+    rmSync(fixture, { force: true, recursive: true });
   } catch (error: unknown) {
     throw new Error("failed to remove test fixture", { cause: error });
   }

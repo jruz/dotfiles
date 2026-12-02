@@ -5,13 +5,13 @@ import { log } from "./lib/log.ts";
 import { output } from "./lib/output.ts";
 
 const report = {
+  error: log.error,
   info: (msg: string) => {
     output.text(`[\x1b[34mINFO\x1b[0m] ${msg}`);
   },
   ok: (msg: string) => {
     output.text(`[\x1b[32mOK\x1b[0m] ${msg}`);
   },
-  error: log.error,
 };
 
 const args = process.argv.slice(2);

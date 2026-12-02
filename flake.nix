@@ -38,13 +38,13 @@
           selene
           shellcheck
           statix
-          taplo
           xkcdpass
           yamllint
           zoxide
         ];
       in
       {
+        meta.license = pkgs.lib.licenses.eupl12;
         devShells.default = pkgs.mkShell {
           packages = defaultPackages;
 

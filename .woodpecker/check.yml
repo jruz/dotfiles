@@ -7,6 +7,8 @@ when:
 steps:
   - name: CHECK
     image: bash
+    environment:
+      REVISION: ${CI_COMMIT_SHA}
     commands:
       - nix develop --command nu -c 'mkdir ~/.cache; ^zoxide init nushell | save --force ~/.cache/zoxide-init.nu'
       - nix develop --command just setup

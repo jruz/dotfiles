@@ -7,14 +7,14 @@ import type {
 } from "./types.ts";
 
 const releasePatterns: Readonly<Record<InputName, RegExp>> = {
-  nixpkgs: /nixpkgs\.url\s*=\s*"[^"\n]*nixos-(\d+\.\d+)"/,
   "home-manager": /home-manager\.url\s*=\s*"[^"\n]*release-(\d+\.\d+)"/,
   "nix-darwin": /nix-darwin\.url\s*=\s*"[^"\n]*nix-darwin-(\d+\.\d+)"/,
+  nixpkgs: /nixpkgs\.url\s*=\s*"[^"\n]*nixos-(\d+\.\d+)"/,
 };
 
 const failureMessages: Readonly<Record<ReleaseErrorCode, string>> = {
-  "release-not-found": "release not found",
   "release-mismatch": "release mismatch",
+  "release-not-found": "release not found",
 };
 
 const parseRelease = (input: FlakeInput): Result<string, ReleaseFailure> => {
@@ -23,11 +23,11 @@ const parseRelease = (input: FlakeInput): Result<string, ReleaseFailure> => {
   const release = match?.[1];
   if (release === undefined) {
     return {
-      success: false,
       error: { code: "release-not-found", file: input.file, input: input.name },
+      success: false,
     };
   }
-  return { success: true, data: release };
+  return { data: release, success: true };
 };
 
 const checkInput = (
@@ -39,11 +39,11 @@ const checkInput = (
   if (parsed.data === expected) return [];
   return [
     {
+      actual: parsed.data,
       code: "release-mismatch",
+      expected,
       file: input.file,
       input: input.name,
-      expected,
-      actual: parsed.data,
     },
   ];
 };
@@ -53,10 +53,10 @@ export const checkReleaseSync = (
   inputs: readonly FlakeInput[],
 ): Result<string, readonly ReleaseFailure[]> => {
   const reference = parseRelease(root);
-  if (!reference.success) return { success: false, error: [reference.error] };
+  if (!reference.success) return { error: [reference.error], success: false };
   const failures = inputs.flatMap((input) => checkInput(input, reference.data));
-  if (failures.length > 0) return { success: false, error: failures };
-  return { success: true, data: reference.data };
+  if (failures.length > 0) return { error: failures, success: false };
+  return { data: reference.data, success: true };
 };
 
 export const formatReleaseFailure = (failure: ReleaseFailure): string => {

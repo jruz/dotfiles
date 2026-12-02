@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "promise", "oxc", "vitest", "node"],
-  "jsPlugins": ["./.oxlint/plugin.ts"],
   "categories": {
     "correctness": "error"
   },
@@ -228,5 +227,6 @@
         "prefer-spread": "error"
       }
     }
-  ]
+  ],
+  "extends": ["./.oxlintrc.base.json"]
 }

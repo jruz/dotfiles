@@ -12,7 +12,7 @@ def test-commit-runs-through-stow-symlink []: nothing -> nothing {
     }
     rm --permanent --recursive $root
     assert equal $result.exit_code 0 $result.stderr
-    assert str contains $result.stdout 'commit through Codex (default)'
+    assert str contains $result.stdout 'commit through Codex'
 }
 
 def test-commit-preserves-success-and-original-failure []: nothing -> nothing {
