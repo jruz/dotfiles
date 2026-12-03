@@ -5,19 +5,19 @@
 }:
 
 let
-  version = "0.1.22";
+  version = "0.1.23";
   targets = {
     aarch64-darwin = {
       name = "macos-aarch64";
-      sha256 = "90798daadefa8d126b90ef0bcdbe9c7dda9c6cfbf011a247065ab5da348f350e";
+      sha256 = "42627cb9328d181b80aaa82f64e4f404fd7df12f9f8c723269d7208d5ea76d09";
     };
     aarch64-linux = {
       name = "linux-aarch64";
-      sha256 = "98757985245d45f8d73dd85e68b139b7f167c28488bb89edd9834c3f5a5cf4cf";
+      sha256 = "7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d";
     };
     x86_64-linux = {
       name = "linux-x86_64";
-      sha256 = "3054ec3992ce80c5715d721caa9dcefa6056721d15dc113f4750afce763ba5df";
+      sha256 = "c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d";
     };
   };
   target = targets.${stdenvNoCC.hostPlatform.system};
