@@ -1,5 +1,4 @@
 use std/assert
-use std/log
 
 const RUNNER = path self nix-package-update.nu
 const LOCKFILE = "home/.config/home-manager/flake.lock"
@@ -112,13 +111,12 @@ def verify [package: string, scenario: string]: nothing -> record {
     $outcome
 }
 
-def main []: nothing -> nothing {
+def test-package-update []: nothing -> nothing {
     for package in [pi] {
         for scenario in $SCENARIOS {
             let outcome = verify $package $scenario
             if not $outcome.success {
-                log error $outcome.error.rendered
-                exit 1
+                assert false $outcome.error.rendered
             }
             print $"PASS ($package): ($scenario)"
         }

@@ -82,14 +82,3 @@ def test-orphan-cleanup []: nothing -> nothing {
     assert equal ($panes | orphaned-windows) ['@2']
     assert equal ([] | orphaned-windows) []
 }
-
-def main []: nothing -> nothing {
-    test-row-spacing
-    test-row-highlights
-    test-keyboard-selection
-    test-focus
-    test-mouse-selection
-    test-configurable-theme
-    test-orphan-cleanup
-    print '7 sidebar tests passed'
-}

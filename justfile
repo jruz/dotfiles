@@ -33,7 +33,6 @@ test:
     just bun::test
     just ts::test
     just nushell::test
-    just nix-package-update-test
 
 fix:
     just just::fix
@@ -269,9 +268,6 @@ agent-update AGENT:
 
 pi-update:
     just agent-update pi
-
-nix-package-update-test:
-    nu scripts/nix-package-update.test.nu
 
 # ─── ntfy ─────────────────────────────────────────────────────────────────────
 
