@@ -49,7 +49,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     plan = {
-      url = "github:jruz/plan?ref=v0.1.0";
+      url = "github:jruz/plan?ref=v0.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ager = {
