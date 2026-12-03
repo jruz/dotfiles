@@ -5,7 +5,7 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     calendula = {
-      url = "github:pimalaya/calendula?ref=v0.2.0";
+      url = "github:pimalaya/calendula?ref=v1.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rex = {
