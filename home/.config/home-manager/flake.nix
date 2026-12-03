@@ -45,7 +45,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     template-sync = {
-      url = "github:jruz/template-sync?ref=v0.2.1";
+      url = "github:jruz/template-sync?ref=v0.3.4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     plan = {
