@@ -91,6 +91,7 @@ in
         git
         git-filter-repo
         gitui
+        jujutsu
         lazygit
 
         # SHELLS ---------------------
