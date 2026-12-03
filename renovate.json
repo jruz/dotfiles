@@ -1,7 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "enabledManagers": ["npm", "custom.regex"],
+  "enabledManagers": ["npm", "custom.regex", "nix"],
+  "nix": {
+    "enabled": true
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -48,6 +51,9 @@
       "transformTemplates": ["{\"releases\": [{\"version\": version}]}"]
     }
   },
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "rebaseWhen": "behind-base-branch",
   "rangeStrategy": "pin",
   "semanticCommits": "disabled",
@@ -60,6 +66,20 @@
   "platformAutomerge": true,
   "automergeStrategy": "squash",
   "packageRules": [
+    {
+      "matchManagers": ["nix"],
+      "minimumReleaseAge": null
+    },
+    {
+      "matchManagers": ["nix"],
+      "matchFileNames": ["!flake.nix"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "enabled": false
+    },
     {
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["jruz/**"],
