@@ -30,15 +30,17 @@ setup:
     just ts::install
 
 test:
-    just bun::test
-    just ts::test
-    just nushell::test
+    just parallel \
+      bun::test \
+      ts::test \
+      nushell::test
 
 fix:
-    just just::fix
-    just nix::fix
-    just nushell::fix
-    just ts::fix
+    just parallel \
+      just::fix \
+      nix::fix \
+      nushell::fix \
+      ts::fix
 
 clean:
     just nix-clean
