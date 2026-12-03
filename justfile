@@ -1,3 +1,4 @@
+mod just '.just/just.just'
 mod ts '.just/ts.just'
 mod bun '.just/bun.just'
 mod nushell '.just/nushell.just'
@@ -12,7 +13,7 @@ mod sops '.just/sops.just'
 
 check:
     just parallel \
-      just-fmt-check \
+      just::check \
       nix::check \
       home-manager::config-check \
       home-manager::build-check \
@@ -35,7 +36,7 @@ test:
     just nix-package-update-test
 
 fix:
-    just just-fmt-fix
+    just just::fix
     just nix::fix
     just nushell::fix
     just ts::fix
@@ -88,19 +89,6 @@ parallel +RECIPES:
         }
     }
     if ($runs | any {|run| $run.exit_code != 0 }) { exit 1 }
-
-# ─── just ─────────────────────────────────────────────────────────────────────
-
-just-fmt-check:
-    just \
-      --fmt \
-      --check \
-      --unstable
-
-just-fmt-fix:
-    just \
-      --fmt \
-      --unstable
 
 # ─── nix ──────────────────────────────────────────────────────────────────────
 
