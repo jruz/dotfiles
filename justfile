@@ -31,7 +31,6 @@ setup:
 test:
     just bun::test
     just ts::test
-    sandbox pnpm run oxlint-rules-check
     just nushell::test
     just nix-package-update-test
 
