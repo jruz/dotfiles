@@ -5,6 +5,6 @@
     "flake.nix",
     "renovate.json"
   ],
-  "revision": "8a113c18b2bc72fdb9c83135a07d19283aa7626e",
+  "revision": "d5da95a0aa263771ba6cb4ad633a8e743db3862c",
   "template": "jruz/template-ts"
 }
