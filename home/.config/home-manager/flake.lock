@@ -9,16 +9,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795811128,
-        "narHash": "sha256-SQ8vOi6LxvRfDO5nlT3dcfy3FSVM40x7d1SOsdVxm+8=",
+        "lastModified": 1796563485,
+        "narHash": "sha256-qyGLna14XXojXC4BYkkvcvOQIJf5cCYjgiJBxWkeeDo=",
         "owner": "jruz",
         "repo": "agent-tool-check",
-        "rev": "1251fae97bbe074190ab048f9cff3a7d94619d16",
+        "rev": "57d96f62b4a2b754f453ceed682c60408a027d3a",
         "type": "github"
       },
       "original": {
         "owner": "jruz",
-        "ref": "v0.5.0",
+        "ref": "v0.6.0",
         "repo": "agent-tool-check",
         "type": "github"
       }
@@ -162,11 +162,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
         "type": "github"
       },
       "original": {
@@ -591,11 +591,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794646145,
-        "narHash": "sha256-rpqDyUM/d5fACYB8W+wKxxO57ICWjjalzb2X25oFFkY=",
+        "lastModified": 1793697474,
+        "narHash": "sha256-KgJnMIR0ltd7pMcpDWn5q40bzmC7xtlb71clPFNUu+Y=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "5b87ee0513c29127a01ad06e9cb362ea5ce91e78",
+        "rev": "fb3eee9d296214ebbcc53921f34e80bb4166e859",
         "type": "github"
       },
       "original": {

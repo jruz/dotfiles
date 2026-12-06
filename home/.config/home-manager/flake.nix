@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agent-tool-check = {
-      url = "github:jruz/agent-tool-check?ref=v0.5.0";
+      url = "github:jruz/agent-tool-check?ref=v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     chrome-cli = {
