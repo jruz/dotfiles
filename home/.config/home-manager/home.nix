@@ -18,6 +18,7 @@
   woodpecker-channel,
   template-sync,
   plan,
+  slop-detector,
   ager,
   git-add-lines,
   tree-sitter,
@@ -151,6 +152,7 @@ in
         woodpecker-channel.packages.${system}.default
         template-sync.packages.${system}.default
         plan.packages.${system}.default
+        slop-detector.packages.${system}.default
         ager.packages.${system}.default
         git-add-lines.packages.${system}.default
 

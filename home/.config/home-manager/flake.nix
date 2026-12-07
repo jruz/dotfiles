@@ -52,6 +52,10 @@
       url = "github:jruz/plan?ref=v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    slop-detector = {
+      url = "github:jruz/slop-detector?ref=v0.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ager = {
       url = "git+https://codeberg.org/jruz/ager?ref=refs/tags/v0.1.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -83,6 +87,7 @@
       woodpecker-channel,
       template-sync,
       plan,
+      slop-detector,
       ager,
       git-add-lines,
       tree-sitter,
@@ -120,6 +125,7 @@
               woodpecker-channel
               template-sync
               plan
+              slop-detector
               ager
               git-add-lines
               tree-sitter
