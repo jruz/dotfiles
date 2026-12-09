@@ -12,6 +12,10 @@ if ($changed_files | any {|file| $file | str starts-with "home/.config/home-mana
   warn "Home Manager files changed — run: just home-manager::switch"
 }
 
+if ($changed_files | any {|file| $file | str starts-with "mac/nix-darwin/" }) {
+  warn "Nix Darwin files changed — run: just nix-darwin::switch"
+}
+
 if ($changed_files | any {|file| $file | str starts-with "home/.config/nvim/" }) {
   warn "Neovim files changed — run: just nvim-plugins-clean"
 }
