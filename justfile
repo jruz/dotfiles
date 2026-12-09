@@ -45,6 +45,9 @@ fix:
 clean:
     just nix-clean
 
+projects-clean LANGUAGE *ARGS:
+    nu scripts/projects-clean.nu {{ LANGUAGE }} {{ ARGS }}
+
 stow:
     #!/usr/bin/env nu
     use std/log
