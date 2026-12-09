@@ -329,11 +329,11 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
         "type": "github"
       },
       "original": {
@@ -405,18 +405,18 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1791452825,
-        "narHash": "sha256-J2wkwkQB/pbbD3Rr6Piu3p3gFxxdXwOLEIC+slvUm0Y=",
-        "ref": "refs/tags/v0.4.0",
-        "rev": "3a07ff6bfa03ea2cbbe372bc70f7e241049b5f5d",
-        "revCount": 37,
-        "type": "git",
-        "url": "https://codeberg.org/jruz/git-add-lines"
+        "lastModified": 1796837367,
+        "narHash": "sha256-Vcfo8xv9LId3X1ugYL7CJVsxhBdfq5MfIL9FZKte27k=",
+        "owner": "jruz",
+        "repo": "git-add-lines",
+        "rev": "425a87dbbd404058d3b4587416f920d1513b9c85",
+        "type": "github"
       },
       "original": {
-        "ref": "refs/tags/v0.4.0",
-        "type": "git",
-        "url": "https://codeberg.org/jruz/git-add-lines"
+        "owner": "jruz",
+        "ref": "v0.4.0",
+        "repo": "git-add-lines",
+        "type": "github"
       }
     },
     "github-settings": {
@@ -838,11 +838,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791361643,
-        "narHash": "sha256-HMdfSb1ONHs1RbSkQtCXm+tWEsTikisWWtXDnv0aQ+I=",
+        "lastModified": 1796826847,
+        "narHash": "sha256-YDaJSc5ZB3oIet8ib5qS0VUgVzPXY9R96CQ+pA+VtP0=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "8afee9fa8caa877a4feb65adc33e8d72f3747dc9",
+        "rev": "0e754f122e4ba67a11066ca5e6c469e421a083cc",
         "type": "github"
       },
       "original": {

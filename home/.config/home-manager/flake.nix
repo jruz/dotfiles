@@ -65,7 +65,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     git-add-lines = {
-      url = "git+https://codeberg.org/jruz/git-add-lines?ref=refs/tags/v0.4.0";
+      url = "github:jruz/git-add-lines?ref=v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     tree-sitter = {
