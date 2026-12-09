@@ -193,6 +193,24 @@
         "type": "github"
       }
     },
+    "flake-utils_11": {
+      "inputs": {
+        "systems": "systems_11"
+      },
+      "locked": {
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "flake-utils_2": {
       "inputs": {
         "systems": "systems_2"
@@ -652,11 +670,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1774235565,
-        "narHash": "sha256-D8OOwvq3zDDCtIhMcNueb9tGSZaZUanKpWDleRgQ80U=",
+        "lastModified": 1796734815,
+        "narHash": "sha256-16u9PWMkrOfMsOO8p2urejRYNYy7N71Dotu7C5t1x08=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "dc00324a2438762582b49954373112b8eab29cab",
+        "rev": "00937cecb042acd8f76a06824f4af5c2fad1b043",
         "type": "github"
       },
       "original": {
@@ -886,6 +904,21 @@
         "type": "github"
       }
     },
+    "systems_11": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
     "systems_2": {
       "locked": {
         "lastModified": 1681028828,
@@ -1075,24 +1108,25 @@
     },
     "woodpecker-settings": {
       "inputs": {
+        "flake-utils": "flake-utils_11",
         "nixpkgs": [
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay_11"
       },
       "locked": {
-        "lastModified": 1774286744,
-        "narHash": "sha256-oaEmEiBKNX9n9pu5X/wbG8TxXHrCf6Epz9Otv+tqEc4=",
-        "ref": "refs/tags/v0.2.0",
-        "rev": "47b6026f02bf1070fc0b39315902f1676877ead6",
-        "revCount": 66,
-        "type": "git",
-        "url": "https://codeberg.org/jruz/woodpecker-settings"
+        "lastModified": 1796817581,
+        "narHash": "sha256-1kndt4fw9QICpEXcPqbR59KSLv0hBQ9nHw7QjuOCTM0=",
+        "owner": "jruz",
+        "repo": "woodpecker-settings",
+        "rev": "185f2094a8ca25cd262bd5ec1731ae05daff1779",
+        "type": "github"
       },
       "original": {
-        "ref": "refs/tags/v0.2.0",
-        "type": "git",
-        "url": "https://codeberg.org/jruz/woodpecker-settings"
+        "owner": "jruz",
+        "ref": "v0.2.0",
+        "repo": "woodpecker-settings",
+        "type": "github"
       }
     }
   },

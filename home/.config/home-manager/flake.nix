@@ -29,7 +29,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     woodpecker-settings = {
-      url = "git+https://codeberg.org/jruz/woodpecker-settings?ref=refs/tags/v0.2.0";
+      url = "github:jruz/woodpecker-settings?ref=v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     codeberg-settings = {
