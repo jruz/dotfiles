@@ -55,18 +55,18 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1792921340,
-        "narHash": "sha256-ZYnVL9sNW67wJcK8zOVQXLRLEGrnvG6Rm5/LSK5rwZs=",
-        "ref": "refs/tags/v0.1.2",
-        "rev": "98a0cfca3cc52837b9e54236dc0bb021d4abf701",
-        "revCount": 90,
-        "type": "git",
-        "url": "https://codeberg.org/jruz/ager"
+        "lastModified": 1796841540,
+        "narHash": "sha256-16t2wuCg7QJpCtf6CkOi3z8rMh3Ji/JMxGdXjb0iDdU=",
+        "owner": "jruz",
+        "repo": "ager",
+        "rev": "f18c8805325d6b5d899109292b3ca9a0fcacf30d",
+        "type": "github"
       },
       "original": {
-        "ref": "refs/tags/v0.1.2",
-        "type": "git",
-        "url": "https://codeberg.org/jruz/ager"
+        "owner": "jruz",
+        "ref": "v0.1.3",
+        "repo": "ager",
+        "type": "github"
       }
     },
     "calendula": {
@@ -275,11 +275,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
         "type": "github"
       },
       "original": {
@@ -775,11 +775,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792739799,
-        "narHash": "sha256-M2rr/yPbTHvgAzCyZ+zHJHflFM0XU7t42Sw2skA3TQM=",
+        "lastModified": 1793697474,
+        "narHash": "sha256-KgJnMIR0ltd7pMcpDWn5q40bzmC7xtlb71clPFNUu+Y=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "b0829a2cc9f7b596583331d78a942c1e5170d8a0",
+        "rev": "fb3eee9d296214ebbcc53921f34e80bb4166e859",
         "type": "github"
       },
       "original": {

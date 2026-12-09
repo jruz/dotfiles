@@ -61,7 +61,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ager = {
-      url = "git+https://codeberg.org/jruz/ager?ref=refs/tags/v0.1.2";
+      url = "github:jruz/ager?ref=v0.1.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     git-add-lines = {
