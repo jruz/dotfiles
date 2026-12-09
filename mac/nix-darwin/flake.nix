@@ -52,6 +52,7 @@
                   "/Applications/Telegram.app"
                   "/Applications/Obsidian.app"
                   "/Applications/IINA.app"
+                  "/Applications/Tauon.app"
                   "/System/Applications/Notes.app"
                   "/System/Applications/Reminders.app"
                   "/System/Applications/Calendar.app"
