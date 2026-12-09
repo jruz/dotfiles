@@ -1,0 +1,11 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[user]
+name = "jruz"
+email = "javi@jruz.io"
+
+[colors."diff removed token"]
+underline = false
+
+[colors."diff added token"]
+underline = false
