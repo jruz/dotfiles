@@ -27,7 +27,7 @@
 }:
 
 let
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   homeDirectory = if isDarwin then "/Users/jruz" else "/home/jruz";
 
 in
