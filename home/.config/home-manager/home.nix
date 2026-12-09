@@ -139,7 +139,6 @@ in
         # AI -------------------------
         claude
         codex
-        gemini-cli
         herdr-core
         pi.packages.${system}.default
         agent-sessions.packages.${system}.default
