@@ -16,6 +16,10 @@
       url = "github:earendil-works/pi?ref=v1.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agent-sessions = {
+      url = "github:jruz/agent-sessions?ref=v0.0.4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agent-tool-check = {
       url = "github:jruz/agent-tool-check?ref=v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -78,6 +82,7 @@
       calendula,
       rex,
       pi,
+      agent-sessions,
       agent-tool-check,
       chrome-cli,
       github-settings,
@@ -116,6 +121,7 @@
               calendula
               rex
               pi
+              agent-sessions
               agent-tool-check
               chrome-cli
               github-settings

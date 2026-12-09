@@ -10,6 +10,7 @@
   calendula,
   rex,
   pi,
+  agent-sessions,
   agent-tool-check,
   github-settings,
   woodpecker-settings,
@@ -141,6 +142,7 @@ in
         gemini-cli
         herdr-core
         pi.packages.${system}.default
+        agent-sessions.packages.${system}.default
         agent-tool-check.packages.${system}.default
 
         # PERSONAL PROJECTS -------
