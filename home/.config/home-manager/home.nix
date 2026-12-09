@@ -182,7 +182,6 @@ in
         chromium
         ghostty.terminfo
         openssh
-        podman
         trash-cli
       ])
       ++ (pkgs.lib.optionals (system == "x86_64-linux") [

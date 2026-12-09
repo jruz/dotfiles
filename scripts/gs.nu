@@ -58,7 +58,7 @@ def --wrapped main [
         return
     }
     let output = ^git status --porcelain=v1 --untracked-files=all --null
-    let entries = ($output | split row (char nul) | where $it != '')
+    let entries = ($output | split row (char nul) | compact --empty)
     let colored = (is-terminal --stdout)
     let files = ($entries | parse-files | sort-by path)
     if ($files | is-empty) {
@@ -70,7 +70,7 @@ def --wrapped main [
         (format-group ($files | where not conflict | where index not-in [' ' '?']) {title: 'STAGED', color: green, column: index, colored: $colored})
         (format-group ($files | where { $in.conflict or $in.worktree != ' ' }) {title: 'UNSTAGED', color: yellow, column: worktree, colored: $colored})
     ]
-    | where $it != ''
+    | compact --empty
     | str join "\n\n")
     print --no-newline $"($output)\n"
 }

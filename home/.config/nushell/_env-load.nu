@@ -4,7 +4,7 @@ export-env {
       open --raw ~/.env
         | lines
         | where $it !~ '^#'
-        | where $it != ''
+        | compact --empty
         | split column --number 2 '=' key value
         | transpose --header-row --keep-last
         | into record

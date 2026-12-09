@@ -60,7 +60,7 @@ def "main prune" []: nothing -> nothing {
 }
 
 def "main render" []: nothing -> nothing {
-    view run $env.TMUX_PANE
+    view render $env.TMUX_PANE
 }
 
 # Set up the sidebar in a tmux window.

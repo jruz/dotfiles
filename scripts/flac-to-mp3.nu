@@ -20,7 +20,7 @@ def main [
     let folder = if $path == null { pwd } else { $path | path expand --strict }
     let files = (ls $folder
         | where type == file
-        | where ($it.name | path parse | get extension | str downcase) == "flac"
+        | where ($it.name | path parse | get extension | str lowercase) == "flac"
         | get name
         | sort)
     if ($files | is-empty) {

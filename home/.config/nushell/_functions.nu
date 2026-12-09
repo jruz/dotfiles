@@ -201,7 +201,7 @@ export def za [session: string@"nu-complete zellij-sessions"]: nothing -> string
 }
 
 export def zel []: nothing -> string {
-    let session_name = ($env.PWD | path basename | str upcase)
+    let session_name = ($env.PWD | path basename | str uppercase)
     ^zellij attach --create $session_name
 }
 

@@ -119,7 +119,7 @@ def event-loop [pane: string]: nothing -> nothing {
     }
 }
 
-export def run [pane: string]: nothing -> nothing {
+export def render [pane: string]: nothing -> nothing {
     print --no-newline $"(ansi --escape '?1049h')(ansi cursor_off)"
     try {
         event-loop $pane

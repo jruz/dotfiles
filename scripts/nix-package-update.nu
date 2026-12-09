@@ -2,12 +2,12 @@ use std/log
 
 const CONFIGURATION = path self flake-updates.json
 
-def run [command: string, arguments: list<string>]: nothing -> nothing {
+def run-command [command: string, arguments: list<string>]: nothing -> nothing {
     run-external $command ...$arguments out> /dev/stderr
 }
 
 def commit-update [config: record, version: string]: nothing -> nothing {
-    run git [
+    run-command git [
         commit
         --only
         --message
@@ -49,6 +49,6 @@ def main [
         exit 1
     }
     let version = ($update.stdout | from json | get version | into string)
-    run just ["home-manager::switch"]
+    run-command just ["home-manager::switch"]
     commit-update $config $version
 }

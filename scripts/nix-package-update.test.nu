@@ -36,7 +36,7 @@ const SCENARIOS = [
     "home-manager::switch"
 ]
 
-def run [command: string, arguments: list<string>]: nothing -> nothing {
+def run-command [command: string, arguments: list<string>]: nothing -> nothing {
     run-external $command ...$arguments
 }
 
@@ -47,16 +47,16 @@ def prepare []: nothing -> nothing {
     }
     $SANDBOX | save bin/sandbox
     $JUST | save bin/just
-    run chmod [+x bin/sandbox bin/just]
-    run git [init --quiet]
-    run git [config user.name Test]
-    run git [config user.email test@example.invalid]
-    run git [config commit.gpgsign "false"]
-    run git [config core.hooksPath /dev/null]
-    run git [add .]
-    run git [commit --quiet --message initial]
+    run-command chmod [+x bin/sandbox bin/just]
+    run-command git [init --quiet]
+    run-command git [config user.name Test]
+    run-command git [config user.email test@example.invalid]
+    run-command git [config commit.gpgsign "false"]
+    run-command git [config core.hooksPath /dev/null]
+    run-command git [add .]
+    run-command git [commit --quiet --message initial]
     "unrelated change" | save --append unrelated
-    run git [add unrelated]
+    run-command git [add unrelated]
 }
 
 def verify-result [case: record, result: record]: nothing -> nothing {
@@ -70,7 +70,7 @@ def verify-result [case: record, result: record]: nothing -> nothing {
     if $scenario == "success" {
         let committed = (^git show --pretty=format: --name-only HEAD
             | lines
-            | where $it != ""
+            | compact --empty
             | sort)
         assert equal $committed ([$source $LOCKFILE] | sort)
         assert equal (open actions | lines) ["home-manager::switch"]
@@ -93,7 +93,7 @@ def verify [package: string, scenario: string]: nothing -> record {
         }
         if $scenario == "dirty-lock" {
             "dirty" | save --append $LOCKFILE
-            run git [add $LOCKFILE]
+            run-command git [add $LOCKFILE]
         }
         let result = (with-env {
             PATH: ($env.PATH | prepend ($directory | path join bin))
