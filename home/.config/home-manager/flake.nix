@@ -68,10 +68,6 @@
       url = "github:jruz/git-add-lines?ref=v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    tree-sitter = {
-      url = "github:tree-sitter/tree-sitter?ref=v0.27.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -95,7 +91,6 @@
       slop-detector,
       ager,
       git-add-lines,
-      tree-sitter,
       ...
     }:
     let
@@ -134,7 +129,6 @@
               slop-detector
               ager
               git-add-lines
-              tree-sitter
               system
               ;
           };

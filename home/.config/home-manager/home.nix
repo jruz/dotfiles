@@ -22,7 +22,6 @@
   slop-detector,
   ager,
   git-add-lines,
-  tree-sitter,
   system,
   ...
 }:
@@ -117,7 +116,7 @@ in
 
         # VIM ------------------------
         vim
-        tree-sitter.packages.${system}.cli
+        tree-sitter
         shellcheck
         stylua
         selene

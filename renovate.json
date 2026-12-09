@@ -10,7 +10,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/^home/\\.config/home-manager/flake\\.nix$/"],
       "matchStrings": [
-        "(?<depName>[\\w-]+) = \\{\\s*url = \"github:(?<packageName>jruz/[\\w-]+|pimalaya/calendula|tree-sitter/tree-sitter)\\?ref=(?<currentValue>v[^\"]+)\";"
+        "(?<depName>[\\w-]+) = \\{\\s*url = \"github:(?<packageName>jruz/[\\w-]+|pimalaya/calendula)\\?ref=(?<currentValue>v[^\"]+)\";"
       ],
       "datasourceTemplate": "github-tags"
     },

@@ -640,7 +640,6 @@
         "rex": "rex",
         "slop-detector": "slop-detector",
         "template-sync": "template-sync",
-        "tree-sitter": "tree-sitter",
         "woodpecker-channel": "woodpecker-channel",
         "woodpecker-settings": "woodpecker-settings"
       }
@@ -1137,27 +1136,6 @@
         "owner": "jruz",
         "ref": "v0.3.4",
         "repo": "template-sync",
-        "type": "github"
-      }
-    },
-    "tree-sitter": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794047988,
-        "narHash": "sha256-vA7vOBDonYNmJMn0xyHqonzTlRBjzXjKiQ4Zq33kgSk=",
-        "owner": "tree-sitter",
-        "repo": "tree-sitter",
-        "rev": "3fb7be49145acfb07e33b61ed5689e2b6771b2e9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tree-sitter",
-        "ref": "v0.27.2",
-        "repo": "tree-sitter",
         "type": "github"
       }
     },
