@@ -1,0 +1,13 @@
+interval_seconds = 600
+
+[[actions]]
+paths = ["home/.config/home-manager/**"]
+command = "just home-manager::switch"
+
+[[actions]]
+paths = ["mac/nix-darwin/**"]
+command = "just nix-darwin::sync"
+
+[[actions]]
+paths = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+command = "just ts::install"

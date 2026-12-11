@@ -8,6 +8,12 @@ edit:
     cp -r ~/.config/nix-darwin ~/dev/dotfiles/mac
     nvim ~/dev/dotfiles/mac/nix-darwin/flake.nix
 
+sync:
+    #!/usr/bin/env nu
+    if $nu.os-info.name == "macos" {
+        ^just nix-darwin::switch
+    }
+
 switch:
     cp -r ~/dev/dotfiles/mac/nix-darwin ~/.config
     sudo darwin-rebuild switch --flake ~/.config/nix-darwin
