@@ -41,7 +41,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-statusline = {
-      url = "github:jruz/claude-statusline?ref=v0.5.1";
+      url = "github:jruz/claude-statusline?ref=v0.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     woodpecker-channel = {
