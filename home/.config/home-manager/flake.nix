@@ -57,7 +57,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     slop-detector = {
-      url = "github:jruz/slop-detector?ref=v0.2.0";
+      url = "github:jruz/slop-detector?ref=v0.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ager = {
