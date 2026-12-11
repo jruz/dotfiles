@@ -16,6 +16,6 @@ if ($changed_files | any {|file| $file | str starts-with "mac/nix-darwin/" }) {
   warn "Nix Darwin files changed — run: just nix-darwin::switch"
 }
 
-if ($changed_files | any {|file| $file | str starts-with "home/.config/nvim/" }) {
-  warn "Neovim files changed — run: just nvim-plugins-clean"
+if "home/.config/nvim/lua/plugin-list.lua" in $changed_files {
+  warn "Neovim plugins changed — run: just nvim-plugins-clean"
 }

@@ -3,6 +3,37 @@ use std/assert
 const HOOKS = path self | path dirname | path dirname | path join .githooks
 const NU = $nu.current-exe
 
+def test-post-merge-warns-only-for-plugin-declarations []: nothing -> nothing {
+    let root = (mktemp --directory | path expand)
+    let bin = ($root | path join bin)
+    mkdir $bin
+    '#!/bin/sh
+printf "%s\n" "$CHANGED_FILE"
+' | save ($bin | path join git)
+    ^chmod +x ($bin | path join git)
+    for changed in [
+        'home/.config/nvim/init.lua'
+        'home/.config/nvim/lua/plugins.lua'
+        'home/.config/nvim/nvim-pack-lock.json'
+        'home/.config/nvim/lua/plugin-list.lua.backup'
+    ] {
+        let result = (with-env {PATH: ([$bin ...$env.PATH] | str join (char esep)), CHANGED_FILE: $changed} {
+            ^$NU ($HOOKS | path join post-merge) 0 | complete
+        })
+        assert equal $result.exit_code 0 $result.stderr
+        assert equal $result.stdout ''
+    }
+    let plugins = (with-env {
+        PATH: ([$bin ...$env.PATH] | str join (char esep))
+        CHANGED_FILE: 'home/.config/nvim/lua/plugin-list.lua'
+    } {
+        ^$NU ($HOOKS | path join post-merge) 0 | complete
+    })
+    assert equal $plugins.exit_code 0 $plugins.stderr
+    assert str contains $plugins.stdout 'just nvim-plugins-clean'
+    rm --permanent --recursive $root
+}
+
 def test-active-post-merge-warns-for-darwin-files []: nothing -> nothing {
     let root = (mktemp --directory | path expand)
     let bin = ($root | path join bin)
