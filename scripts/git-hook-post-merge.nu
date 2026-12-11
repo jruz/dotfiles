@@ -16,12 +16,6 @@ const CHECKS = [
         action: "just setup"
     }
     {
-        name: "Rust dependencies"
-        basenames: ["Cargo.toml" "Cargo.lock"]
-        paths: []
-        action: "just setup"
-    }
-    {
         name: "Flake"
         basenames: []
         paths: ["flake.nix" "flake.lock"]
