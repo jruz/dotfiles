@@ -446,16 +446,16 @@
         "rust-overlay": "rust-overlay_7"
       },
       "locked": {
-        "lastModified": 1797040979,
-        "narHash": "sha256-Mgby5uGlvTi8zrNmbGhdKl32aT0DZpXIhSW9yO26j2A=",
+        "lastModified": 1797079236,
+        "narHash": "sha256-OJeyxnlp8fCKoOEmrJuCLCsCero5d+gH3Kq1UjK3uZI=",
         "owner": "jruz",
         "repo": "git-sync",
-        "rev": "c756f2f6566cfa6100ba834718ab0060341d5fcf",
+        "rev": "37bbb4aa1211408b7226abb89bb9e1b1e0b588de",
         "type": "github"
       },
       "original": {
         "owner": "jruz",
-        "ref": "v0.1.0",
+        "ref": "v0.2.0",
         "repo": "git-sync",
         "type": "github"
       }
