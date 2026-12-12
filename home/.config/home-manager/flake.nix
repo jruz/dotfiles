@@ -68,6 +68,10 @@
       url = "github:jruz/git-add-lines?ref=v0.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    git-sync = {
+      url = "github:jruz/git-sync?ref=v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -91,6 +95,7 @@
       slop-detector,
       ager,
       git-add-lines,
+      git-sync,
       ...
     }:
     let
@@ -129,6 +134,7 @@
               slop-detector
               ager
               git-add-lines
+              git-sync
               system
               ;
           };
