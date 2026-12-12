@@ -22,6 +22,7 @@
   slop-detector,
   ager,
   git-add-lines,
+  git-sync,
   system,
   ...
 }:
@@ -155,6 +156,7 @@ in
         slop-detector.packages.${system}.default
         ager.packages.${system}.default
         git-add-lines.packages.${system}.default
+        git-sync.packages.${system}.default
 
         # CLOJURE --------------------
         clojure-lsp
