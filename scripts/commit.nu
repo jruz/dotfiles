@@ -23,6 +23,7 @@ def run-codex [skill: path]: nothing -> string {
         --print
         --no-context-files
         --no-extensions
+        --extension ($env.HOME | path join dev projects pi-extensions extensions codex-models index.ts)
         --no-mcp
         --no-skills
         --skill $skill
