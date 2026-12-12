@@ -69,7 +69,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     git-sync = {
-      url = "github:jruz/git-sync?ref=v0.1.0";
+      url = "github:jruz/git-sync?ref=v0.1.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
