@@ -98,7 +98,7 @@ alias tf = ^terraform
 
 alias cl = ^claude --dangerously-skip-permissions --dangerously-load-development-channels server:woodpecker-channel
 alias clc = ^claude --dangerously-skip-permissions --dangerously-load-development-channels server:woodpecker-channel --continue
-alias co = ^codex --dangerously-bypass-approvals-and-sandbox
+alias co = ^codex --dangerously-bypass-approvals-and-sandbox --no-daemon
 alias pic = ^pi --continue
 alias pi-debug = ^pi --extension ~/dev/projects/pi-extensions/extensions/chat-preview.ts
 alias pi-no-hooks = ^pi --no-extensions --extension ~/dev/projects/pi-extensions/extensions/status-line.ts
