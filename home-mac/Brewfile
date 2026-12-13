@@ -25,7 +25,6 @@ cask "istat-menus"
 cask "karabiner-elements"
 # cask "libreoffice"
 cask "lulu"
-cask "megasync"
 cask "obsidian"
 cask "orbstack"
 # cask "parallels"
@@ -48,7 +47,6 @@ mas "1Password for Safari", id: 1569813296
 mas "ASUS Device Discovery", id: 995124504
 mas "Bitwarden", id: 1352778147
 mas "Developer", id: 640199958
-mas "MEGAVPN", id: 6456784858
 mas "Moom", id: 419330170
 mas "OneTab", id: 1540160809
 mas "Pages", id: 361309726

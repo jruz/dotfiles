@@ -43,12 +43,6 @@
           "full_name": "native-access"
         }
       },
-      "megasync": {
-        "version": "4.12.0",
-        "options": {
-          "full_name": "megasync"
-        }
-      },
       "swiftformat-for-xcode": {
         "version": "0.53.0",
         "options": {
