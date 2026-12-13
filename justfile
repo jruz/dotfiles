@@ -222,7 +222,7 @@ mac-uninstall:
     cd home-mac && brew bundle cleanup --force
 
 mac-install:
-    cd home-mac && brew bundle
+    cd home-mac && brew bundle --no-upgrade
 
 mac-outdated:
     brew outdated
