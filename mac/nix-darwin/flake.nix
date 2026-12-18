@@ -61,6 +61,7 @@
                   "/System/Applications/Calculator.app"
                   "/Applications/1Password.app"
                   "/Applications/Bitwarden.app"
+                  "/Applications/Vaulty.app"
                   "/System/Applications/App Store.app"
                   "/System/Applications/System Settings.app"
                 ];
