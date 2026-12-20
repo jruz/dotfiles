@@ -49,17 +49,32 @@ def update-launcher [launcher: string, app: string]: nothing -> nothing {
   if not ($launcher | path exists) or ($launcher | path expand) != $app {
     ^/bin/ln -sfh $app $launcher
   }
+  let name = ($app | path dirname | path basename)
+  let shortcut = ($env.HOME | path join Desktop $name)
+  if ($shortcut | path type) == symlink and ($shortcut | path expand) == $app {
+    rm $shortcut
+  }
+
   let dock = (^dockutil --list)
-  let gateway = ($dock
+  let gateways = ($dock
     | lines
     | parse --regex '^(?<label>[^\t]+)\t(?<url>[^\t]+)\tpersistentApps\t'
-    | where label =~ '^IB Gateway( [0-9]+\.[0-9]+)?$'
-    | get --optional 0)
-  if $gateway != null and ($gateway.url | url decode) == $"file://($app)/" { return }
-  if $gateway == null {
-    ^dockutil --add $app
+    | where label =~ '^IB Gateway( [0-9]+\.[0-9]+)?(\.app)?$')
+  if ($gateways | length) == 1 and ($gateways.0.url | url decode) == $"file://($app)/" { return }
+  for gateway in ($gateways | skip 1) {
+    ^dockutil --remove $gateway.label --no-restart
+  }
+  if ($gateways | is-empty) {
+    ^dockutil --add $app --before "Trader Workstation"
   } else {
-    ^dockutil --add $app --replacing $gateway.label
+    ^dockutil --add $app --replacing $gateways.0.label
+  }
+}
+
+def "main repair" []: nothing -> nothing {
+  let launcher = ($env.HOME | path join Applications "IB Gateway.app")
+  if ($launcher | path type) == symlink and ($launcher | path exists) {
+    update-launcher $launcher ($launcher | path expand)
   }
 }
 
