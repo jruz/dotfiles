@@ -48,6 +48,7 @@
                   "/Applications/OrbStack.app"
                   "/Users/jruz/Applications/IB Gateway.app"
                   "/Users/jruz/Applications/Trader Workstation/Trader Workstation.app"
+                  "/Applications/IBKR Journal.app"
                   "/Applications/Signal.app"
                   "/Applications/Telegram.app"
                   "/Applications/Obsidian.app"
