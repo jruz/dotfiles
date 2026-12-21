@@ -30,6 +30,7 @@
   },
   "show_edit_predictions": false,
   "edit_predictions": {
+    "button": false,
     "provider": "copilot",
     "mode": "eager",
     "copilot": {
@@ -100,7 +101,7 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "Catppuccin Mocha"
+    "dark": "Catppuccin Macchiato"
   },
   "terminal": {
     "dock": "right",
