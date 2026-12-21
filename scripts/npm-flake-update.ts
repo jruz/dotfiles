@@ -1,18 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { z } from "zod";
 import {
   readConfiguration,
   type NpmConfig,
 } from "./lib/flake-update-config.ts";
 import { log } from "./lib/log.ts";
 import { output } from "./lib/output.ts";
-
-const RegistryTagSchema = z.string();
-const RegistryTagsSchema = z.record(RegistryTagSchema, RegistryTagSchema);
-const NpmRegistrySchema = z
-  .object({ "dist-tags": RegistryTagsSchema })
-  .readonly();
+import { fetchLatestVersion } from "./lib/npm-release.ts";
 
 const referencePattern = (config: NpmConfig): RegExp => {
   const prefix = `github:${config.repository}?ref=${config.tagPrefix}`;
@@ -44,20 +38,11 @@ export const updateFlake = (
   );
 };
 
-const fetchLatestVersion = async (config: NpmConfig): Promise<string> => {
-  const response = await fetch(
-    `https://registry.npmjs.org/${encodeURIComponent(config.packageName)}`,
-  );
-  if (!response.ok) {
-    throw new Error(`npm registry returned ${response.status}`);
-  }
-  const body: unknown = await response.json();
-  const data = NpmRegistrySchema.parse(body);
-  return z.string().min(1).parse(data["dist-tags"][config.distTag]);
-};
-
 const prepareUpdate = async () => {
   const config = readConfiguration(process.argv[2]);
+  if (config.kind !== "npm") {
+    throw new Error(`not an npm flake: ${String(process.argv[2])}`);
+  }
   const path = resolve(import.meta.dir, "..", config.path);
   const content = await readFile(path, "utf-8");
   const current = readCurrentVersion(content, config);

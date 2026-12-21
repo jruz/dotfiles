@@ -1,4 +1,11 @@
 {
+  "claude": {
+    "kind": "native",
+    "name": "Claude Code",
+    "path": "home/.config/home-manager/packages/claude.nix",
+    "packageName": "@anthropic-ai/claude-code",
+    "distTag": "stable"
+  },
   "pi": {
     "kind": "npm",
     "name": "Pi",

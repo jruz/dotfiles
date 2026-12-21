@@ -30,6 +30,7 @@ def main [
     }
     let script = match $package_config.kind {
         "npm" => "scripts/npm-flake-update.ts"
+        "native" => "scripts/native-package-update.ts"
         _ => {
             log error $"Unknown update kind: ($package_config.kind)"
             exit 1
@@ -37,7 +38,10 @@ def main [
     }
     let config = {
         name: $package_config.name
-        paths: [$package_config.path home/.config/home-manager/flake.lock]
+        paths: (match $package_config.kind {
+            "npm" => [$package_config.path home/.config/home-manager/flake.lock]
+            "native" => [$package_config.path]
+        })
     }
     let status = ^git status --porcelain -- ...$config.paths
     if ($status | is-not-empty) {

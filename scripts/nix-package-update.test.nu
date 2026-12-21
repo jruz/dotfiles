@@ -3,13 +3,19 @@ use std/assert
 const RUNNER = path self nix-package-update.nu
 const LOCKFILE = "home/.config/home-manager/flake.lock"
 const FLAKE = "home/.config/home-manager/flake.nix"
+const CLAUDE = "home/.config/home-manager/packages/claude.nix"
 
 const SANDBOX = '#!/usr/bin/env nu
 use std/assert
 def main [runtime: string, action: string, script: string, package: string] {
     assert equal [$runtime $action] [bun run]
     assert equal $package $env.PACKAGE
-    assert equal $script "scripts/npm-flake-update.ts"
+    let expected = if $package == "claude" {
+        "scripts/native-package-update.ts"
+    } else {
+        "scripts/npm-flake-update.ts"
+    }
+    assert equal $script $expected
     if $env.SCENARIO == "current" { exit 2 }
     if $env.SCENARIO == "updater-failure" { exit 1 }
     "updated" | save --append $env.SOURCE
@@ -21,7 +27,7 @@ const JUST = '#!/usr/bin/env nu
 def main [recipe: string] {
     $"($recipe)\n" | save --append actions
     if $env.SCENARIO == $recipe { exit 1 }
-    if $recipe == "home-manager::switch" {
+    if $recipe == "home-manager::switch" and $env.PACKAGE == "pi" {
         "updated" | save --append home/.config/home-manager/flake.lock
     }
 }
@@ -41,8 +47,8 @@ def run-command [command: string, arguments: list<string>]: nothing -> nothing {
 }
 
 def prepare []: nothing -> nothing {
-    mkdir bin home/.config/home-manager
-    for file in [$LOCKFILE $FLAKE unrelated] {
+    mkdir bin home/.config/home-manager/packages
+    for file in [$LOCKFILE $FLAKE $CLAUDE unrelated] {
         "original" | save $file
     }
     $SANDBOX | save bin/sandbox
@@ -72,7 +78,8 @@ def verify-result [case: record, result: record]: nothing -> nothing {
             | lines
             | compact --empty
             | sort)
-        assert equal $committed ([$source $LOCKFILE] | sort)
+        let expected = if $case.package == "claude" { [$source] } else { [$source $LOCKFILE] }
+        assert equal $committed ($expected | sort)
         assert equal (open actions | lines) ["home-manager::switch"]
         assert ((^git log -1 --format=%s | str trim) ends-with "Update to 9.8.7")
     }
@@ -81,14 +88,14 @@ def verify-result [case: record, result: record]: nothing -> nothing {
     }
     if $scenario == "unknown-package" {
         assert equal $result.exit_code 1
-        assert ($result.stderr | str contains "Unknown package: claude. Allowed packages: pi.")
+        assert ($result.stderr | str contains "Unknown package: unknown-package. Allowed packages: claude, pi.")
         assert equal (open --raw $source) original
         assert equal (open --raw $LOCKFILE) original
     }
 }
 
 def verify [package: string, scenario: string]: nothing -> record {
-    let source = $FLAKE
+    let source = if $package == "claude" { $CLAUDE } else { $FLAKE }
     let directory = (^mktemp --directory | str trim)
     let original = pwd
     let outcome = try {
@@ -107,7 +114,7 @@ def verify [package: string, scenario: string]: nothing -> record {
             SOURCE: $source
             PACKAGE: $package
         } { ^nu $RUNNER $package | complete })
-        verify-result {source: $source, scenario: $scenario} $result
+        verify-result {source: $source, scenario: $scenario, package: $package} $result
         {success: true}
     } catch {|error|
         {success: false, error: $error}
@@ -118,15 +125,20 @@ def verify [package: string, scenario: string]: nothing -> record {
 }
 
 def test-unknown-package []: nothing -> nothing {
-    let outcome = verify claude unknown-package
+    let outcome = verify unknown-package unknown-package
     if not $outcome.success {
         assert false $outcome.error.rendered
     }
 }
 
 def test-package-update []: nothing -> nothing {
-    for package in [pi] {
-        for scenario in $SCENARIOS {
+    for package in [pi claude] {
+        let scenarios = if $package == "claude" {
+            $SCENARIOS | where $it != "dirty-lock"
+        } else {
+            $SCENARIOS
+        }
+        for scenario in $scenarios {
             let outcome = verify $package $scenario
             if not $outcome.success {
                 assert false $outcome.error.rendered

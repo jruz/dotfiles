@@ -1,0 +1,45 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { z } from "zod";
+import { readConfiguration } from "./lib/flake-update-config.ts";
+import { log } from "./lib/log.ts";
+import { fetchLatestVersion } from "./lib/npm-release.ts";
+import { output } from "./lib/output.ts";
+import {
+  readVersion,
+  refreshPackageHashes,
+} from "./renovate-package-hashes.ts";
+
+const main = async (): Promise<void> => {
+  const name = z.string().min(1).parse(process.argv[2]);
+  const config = readConfiguration(name);
+  if (config.kind !== "native") {
+    throw new Error(`not a native package: ${name}`);
+  }
+  const path = resolve(import.meta.dir, "..", config.path);
+  const content = await readFile(path, "utf-8");
+  const current = readVersion(content, path);
+  const latest = await fetchLatestVersion(config);
+  log.info(`${config.name}: ${current} -> ${latest}`);
+  if (current === latest) {
+    log.ok(`${config.name} is up to date`);
+    process.exit(2);
+  }
+  const versioned = content.replace(
+    `version = "${current}";`,
+    `version = "${latest}";`,
+  );
+  const updated = await refreshPackageHashes(name, latest, versioned);
+  await writeFile(path, updated);
+  log.ok(`${config.path} updated`);
+  output.json({ version: latest });
+};
+
+if (import.meta.main) {
+  try {
+    await main();
+  } catch (error: unknown) {
+    log.error(`native package update: ${String(error)}`);
+    process.exit(1);
+  }
+}

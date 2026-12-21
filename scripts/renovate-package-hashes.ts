@@ -107,7 +107,7 @@ const targetPattern =
 const targetName = (match: RegExpMatchArray): string =>
   text(match.groups?.["name"], "target name");
 
-const readVersion = (content: string, file: string): string => {
+export const readVersion = (content: string, file: string): string => {
   const version = /version = "(?<version>[^"]+)";/.exec(content)?.groups?.[
     "version"
   ];
@@ -144,18 +144,26 @@ const releaseFor = (name: string): Release => {
   return release;
 };
 
-const main = async (name: string): Promise<void> => {
+export const refreshPackageHashes = async (
+  name: string,
+  version: string,
+  content: string,
+): Promise<string> => {
   const release = releaseFor(name);
-  const file = resolve(PACKAGES, `${name}.nix`);
-  const content = await readFile(file, "utf-8");
-  const version = readVersion(content, file);
   const hashes = await release(version);
   const missing = missingTargets(content, hashes);
   if (missing.length > 0) {
     const targets = missing.join(", ");
     throw new Error(`${name} ${version} has no hash for: ${targets}`);
   }
-  const updated = updateHashes(content, hashes);
+  return updateHashes(content, hashes);
+};
+
+const main = async (name: string): Promise<void> => {
+  const file = resolve(PACKAGES, `${name}.nix`);
+  const content = await readFile(file, "utf-8");
+  const version = readVersion(content, file);
+  const updated = await refreshPackageHashes(name, version, content);
   await writeFile(file, updated);
   log.ok(`${name} ${version} hashes refreshed`);
 };
