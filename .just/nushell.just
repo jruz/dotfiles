@@ -18,5 +18,5 @@ fix:
     use '{{ justfile_directory() }}/scripts/nushell-files.nu' discover
     let files = discover
     if not ($files | is-empty) {
-        ^nu-lint --config nu-lint.toml --fix ...$files
+        ^nu-lint fix --config nu-lint.toml ...$files
     }
