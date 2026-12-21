@@ -29,6 +29,9 @@ return {
   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
 
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+  "https://github.com/julienvincent/nvim-paredit",
+  "https://github.com/Olical/conjure",
+  "https://github.com/HiPhish/rainbow-delimiters.nvim",
 
   "https://github.com/rafamadriz/friendly-snippets",
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },

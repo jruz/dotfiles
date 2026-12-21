@@ -8,6 +8,15 @@ vim.g.VM_silent_exit = 1
 vim.g.VM_show_warnings = 0
 vim.g.VM_set_statusline = 0
 
+vim.g["conjure#filetypes"] = { "scheme" }
+vim.g["conjure#filetype#scheme"] = "conjure.client.steel.stdio"
+vim.g["conjure#mapping#enable_defaults"] = false
+vim.g["conjure#client_on_load"] = false
+vim.g["conjure#client#scheme#stdio#command"] = vim.fn.expand("~/.local/bin/,steel-repl")
+vim.g["conjure#client#scheme#stdio#prompt_pattern"] = "steel> $"
+vim.g["conjure#client#scheme#stdio#value_prefix_pattern"] = false
+vim.g["conjure#client#scheme#stdio#enable_completions"] = false
+
 vim.o.timeout = true
 vim.o.timeoutlen = 300
 
@@ -203,12 +212,14 @@ local parsers = {
   "query",
   "regex",
   "rust",
+  "scheme",
   "toml",
   "typescript",
   "vim",
   "vimdoc",
   "yaml",
 }
+require("config.scheme")
 require("nvim-treesitter").install(parsers)
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)

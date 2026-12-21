@@ -85,6 +85,7 @@ in
 
         # LANGUAGES ------------------
         babashka
+        steel
         bun
 
         # GIT ------------------------
@@ -120,6 +121,7 @@ in
         tree-sitter
         shellcheck
         stylua
+        schemat
         selene
         luajitPackages.jsregexp
         lua-language-server

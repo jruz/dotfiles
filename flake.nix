@@ -38,6 +38,7 @@
           selene
           shellcheck
           statix
+          steel
           xkcdpass
           yamllint
           zoxide

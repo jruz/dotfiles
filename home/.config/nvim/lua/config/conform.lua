@@ -1,5 +1,9 @@
 require("conform").setup({
   formatters = {
+    schemat = {
+      command = "schemat",
+      stdin = true,
+    },
     oxfmt = {
       command = "oxfmt",
     },
@@ -18,6 +22,7 @@ require("conform").setup({
     yaml = { "oxfmt" },
     clojure = { "joker" },
     lua = { "stylua" },
+    scheme = { "schemat" },
   },
   format_on_save = function(bufnr)
     if vim.b[bufnr].disable_autoformat then
