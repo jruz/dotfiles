@@ -11,19 +11,19 @@
 }:
 
 let
-  version = "2.1.332";
+  version = "2.1.352";
   targets = {
     aarch64-darwin = {
       name = "darwin-arm64";
-      sha256 = "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f";
+      sha256 = "366bea1a9845844a54b928f99fb746a1c1924c3eaceac684b9f601e7a65d5148";
     };
     aarch64-linux = {
       name = "linux-arm64";
-      sha256 = "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0";
+      sha256 = "c8cb45c2b0d99c8ff8c8d5c82bee3164a367da500de74635afb656278edf8588";
     };
     x86_64-linux = {
       name = "linux-x64";
-      sha256 = "a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026";
+      sha256 = "8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa";
     };
   };
   target = targets.${stdenv.hostPlatform.system};
