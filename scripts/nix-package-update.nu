@@ -21,9 +21,11 @@ def commit-update [config: record, version: string]: nothing -> nothing {
 def main [
     package: string # Package name from flake-updates.json.
 ]: nothing -> nothing {
-    let package_config = (open $CONFIGURATION | get --optional $package)
+    let packages = open $CONFIGURATION
+    let package_config = ($packages | get --optional $package)
     if $package_config == null {
-        log error $"Unknown package: ($package)"
+        let allowed = ($packages | columns | sort | str join ', ')
+        log error $"Unknown package: ($package). Allowed packages: ($allowed)."
         exit 1
     }
     let script = match $package_config.kind {

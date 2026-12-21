@@ -76,8 +76,14 @@ def verify-result [case: record, result: record]: nothing -> nothing {
         assert equal (open actions | lines) ["home-manager::switch"]
         assert ((^git log -1 --format=%s | str trim) ends-with "Update to 9.8.7")
     }
-    if $scenario in [current dirty-source dirty-lock updater-failure] {
+    if $scenario in [current dirty-source dirty-lock updater-failure unknown-package] {
         assert not ("actions" | path exists)
+    }
+    if $scenario == "unknown-package" {
+        assert equal $result.exit_code 1
+        assert ($result.stderr | str contains "Unknown package: claude. Allowed packages: pi.")
+        assert equal (open --raw $source) original
+        assert equal (open --raw $LOCKFILE) original
     }
 }
 
@@ -109,6 +115,13 @@ def verify [package: string, scenario: string]: nothing -> record {
     cd $original
     rm --recursive --force $directory
     $outcome
+}
+
+def test-unknown-package []: nothing -> nothing {
+    let outcome = verify claude unknown-package
+    if not $outcome.success {
+        assert false $outcome.error.rendered
+    }
 }
 
 def test-package-update []: nothing -> nothing {
