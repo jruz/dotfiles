@@ -125,7 +125,10 @@
                       "id": "changes",
                       "type": "block",
                       "content": {
-                        "mod": "panel-git"
+                        "mod": "panel-git",
+                        "props": {
+                          "woodpeckerServer": "https://ci.jruz.io"
+                        }
                       }
                     },
                     {
