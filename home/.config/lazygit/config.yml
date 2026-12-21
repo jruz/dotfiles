@@ -20,9 +20,9 @@ gui:
       - "#cdd6f4"
     searchingActiveBorderColor:
       - "#74c7ec"
-  authorColors:
-    "*": "#b4befe"
-  branchColors:
-    feature: "#a6e3a1"
-    bugfix: "#f9e2af"
-    hotfix: "#f38ba8"
+    authorColors:
+      "*": "#b4befe"
+    branchColorPatterns:
+      ^feature(/|$): "#a6e3a1"
+      ^bugfix(/|$): "#f9e2af"
+      ^hotfix(/|$): "#f38ba8"
