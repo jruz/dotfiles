@@ -7,8 +7,9 @@ const CLAUDE = "home/.config/home-manager/packages/claude.nix"
 
 const SANDBOX = '#!/usr/bin/env nu
 use std/assert
-def main [runtime: string, action: string, script: string, package: string] {
+def --wrapped main [runtime: string, action: string, script: string, package: string, ...flags: string] {
     assert equal [$runtime $action] [bun run]
+    assert equal $flags ($env.FLAGS | from json)
     assert equal $package $env.PACKAGE
     let expected = if $package == "claude" {
         "scripts/native-package-update.ts"
@@ -83,7 +84,14 @@ def verify-result [case: record, result: record]: nothing -> nothing {
         assert equal (open actions | lines) ["home-manager::switch"]
         assert ((^git log -1 --format=%s | str trim) ends-with "Update to 9.8.7")
     }
-    if $scenario in [current dirty-source dirty-lock updater-failure unknown-package] {
+    if $scenario in [
+    current
+    dirty-source
+    dirty-lock
+    updater-failure
+    unknown-package
+    no-unstable-channel
+] {
         assert not ("actions" | path exists)
     }
     if $scenario == "unknown-package" {
@@ -92,9 +100,15 @@ def verify-result [case: record, result: record]: nothing -> nothing {
         assert equal (open --raw $source) original
         assert equal (open --raw $LOCKFILE) original
     }
+    if $scenario == "no-unstable-channel" {
+        assert equal $result.exit_code 1
+        assert ($result.stderr | str contains "Pi has no unstable release channel")
+        assert equal (open --raw $source) original
+    }
 }
 
-def verify [package: string, scenario: string]: nothing -> record {
+def verify [package: string, scenario: string, --unstable]: nothing -> record {
+    let flags = if $unstable { [--unstable] } else { [] }
     let source = if $package == "claude" { $CLAUDE } else { $FLAKE }
     let directory = (^mktemp --directory | str trim)
     let original = pwd
@@ -113,7 +127,8 @@ def verify [package: string, scenario: string]: nothing -> record {
             SCENARIO: $scenario
             SOURCE: $source
             PACKAGE: $package
-        } { ^nu $RUNNER $package | complete })
+            FLAGS: ($flags | to json --raw)
+        } { ^nu $RUNNER $package ...$flags | complete })
         verify-result {source: $source, scenario: $scenario, package: $package} $result
         {success: true}
     } catch {|error|
@@ -126,6 +141,20 @@ def verify [package: string, scenario: string]: nothing -> record {
 
 def test-unknown-package []: nothing -> nothing {
     let outcome = verify unknown-package unknown-package
+    if not $outcome.success {
+        assert false $outcome.error.rendered
+    }
+}
+
+def test-unstable-update []: nothing -> nothing {
+    let outcome = verify claude success --unstable
+    if not $outcome.success {
+        assert false $outcome.error.rendered
+    }
+}
+
+def test-unstable-without-channel []: nothing -> nothing {
+    let outcome = verify pi no-unstable-channel --unstable
     if not $outcome.success {
         assert false $outcome.error.rendered
     }

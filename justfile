@@ -268,8 +268,8 @@ ip-repeater:
 
 # ─── agents ───────────────────────────────────────────────────────────────────
 
-agent-update AGENT:
-    nu scripts/nix-package-update.nu {{ quote(AGENT) }}
+agent-update AGENT *FLAGS:
+    nu scripts/nix-package-update.nu {{ quote(AGENT) }} {{ FLAGS }}
 
 pi-update:
     just agent-update pi

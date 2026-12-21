@@ -10,6 +10,7 @@ const CommonSchema = z.object({
 
 const NativeSchema = CommonSchema.extend({
   kind: z.literal("native"),
+  unstableDistTag: z.string().min(1),
 }).readonly();
 
 const NpmSchema = CommonSchema.extend({

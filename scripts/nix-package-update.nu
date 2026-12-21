@@ -20,6 +20,7 @@ def commit-update [config: record, version: string]: nothing -> nothing {
 # Update a flake package, switch Home Manager, and commit the result.
 def main [
     package: string # Package name from flake-updates.json.
+    --unstable # Follow the package's unstable release channel.
 ]: nothing -> nothing {
     let packages = open $CONFIGURATION
     let package_config = ($packages | get --optional $package)
@@ -36,6 +37,11 @@ def main [
             exit 1
         }
     }
+    if $unstable and ($package_config.unstableDistTag? == null) {
+        log error $"($package_config.name) has no unstable release channel"
+        exit 1
+    }
+    let flags = if $unstable { [--unstable] } else { [] }
     let config = {
         name: $package_config.name
         paths: (match $package_config.kind {
@@ -48,7 +54,7 @@ def main [
         log error $"Commit or stash existing ($config.name) source/lockfile changes first"
         exit 1
     }
-    let update = (^sandbox bun run $script $package err> /dev/stderr | complete)
+    let update = (^sandbox bun run $script $package ...$flags err> /dev/stderr | complete)
     if $update.exit_code == 2 { return }
     if $update.exit_code != 0 {
         log error $"($config.name) updater failed with exit code ($update.exit_code)"

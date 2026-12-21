@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { z } from "zod";
 import { readConfiguration } from "./lib/flake-update-config.ts";
 import { log } from "./lib/log.ts";
@@ -11,15 +12,23 @@ import {
 } from "./renovate-package-hashes.ts";
 
 const main = async (): Promise<void> => {
-  const name = z.string().min(1).parse(process.argv[2]);
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { unstable: { type: "boolean" } },
+  });
+  const name = z.string().min(1).parse(positionals[0]);
   const config = readConfiguration(name);
   if (config.kind !== "native") {
     throw new Error(`not a native package: ${name}`);
   }
+  const distTag = values.unstable ? config.unstableDistTag : config.distTag;
   const path = resolve(import.meta.dir, "..", config.path);
   const content = await readFile(path, "utf-8");
   const current = readVersion(content, path);
-  const latest = await fetchLatestVersion(config);
+  const latest = await fetchLatestVersion({
+    distTag,
+    packageName: config.packageName,
+  });
   log.info(`${config.name}: ${current} -> ${latest}`);
   if (current === latest) {
     log.ok(`${config.name} is up to date`);

@@ -51,7 +51,11 @@ globalThis.fetch = async (url) => {
     const stable = scenario === "current" ? "1.0.0" : "2.0.0";
     return Response.json({"dist-tags": {stable, latest: "3.0.0"}});
   }
-  if (address === "https://downloads.claude.ai/claude-code-releases/2.0.0/manifest.json") {
+  const manifests = [
+    "https://downloads.claude.ai/claude-code-releases/2.0.0/manifest.json",
+    "https://downloads.claude.ai/claude-code-releases/3.0.0/manifest.json",
+  ];
+  if (manifests.includes(address)) {
     if (scenario === "manifest-failure") return new Response("failed", {status: 503});
     const platforms = scenario === "missing-target" ? {} : {
       "darwin-arm64": {checksum: "new-darwin"},
@@ -88,11 +92,42 @@ const prepare = async (root: string) => {
 };
 
 test.each([
-  { exitCode: 0, name: "success", requests: 2 },
-  { exitCode: 2, name: "current", requests: 1 },
-  { exitCode: 1, name: "registry-failure", requests: 1 },
-  { exitCode: 1, name: "manifest-failure", requests: 2 },
-  { exitCode: 1, name: "missing-target", requests: 2 },
+  {
+    arguments: [],
+    exitCode: 0,
+    name: "success",
+    requests: 2,
+    version: "2.0.0",
+  },
+  {
+    arguments: ["--unstable"],
+    exitCode: 0,
+    name: "unstable",
+    requests: 2,
+    version: "3.0.0",
+  },
+  { arguments: [], exitCode: 2, name: "current", requests: 1, version: "" },
+  {
+    arguments: [],
+    exitCode: 1,
+    name: "registry-failure",
+    requests: 1,
+    version: "",
+  },
+  {
+    arguments: [],
+    exitCode: 1,
+    name: "manifest-failure",
+    requests: 2,
+    version: "",
+  },
+  {
+    arguments: [],
+    exitCode: 1,
+    name: "missing-target",
+    requests: 2,
+    version: "",
+  },
 ])("native package CLI: $name", async (scenario) => {
   const temporary = tmpdir();
   const prefix = join(temporary, "native-update-test-");
@@ -106,6 +141,7 @@ test.each([
         join(root, "preload.ts"),
         join(root, "scripts/native-package-update.ts"),
         "claude",
+        ...scenario.arguments,
       ],
       {
         cwd: root,
@@ -125,12 +161,12 @@ test.each([
     ]);
     expect(exitCode, stderr).toBe(scenario.exitCode);
     const updated = await readFile(path, "utf-8");
-    if (scenario.name === "success") {
+    if (scenario.exitCode === 0) {
       const output: unknown = JSON.parse(stdout);
       const expected = source
-        .replace("1.0.0", "2.0.0")
+        .replace("1.0.0", scenario.version)
         .replaceAll("old-", "new-");
-      expect(output).toEqual({ version: "2.0.0" });
+      expect(output).toEqual({ version: scenario.version });
       expect(updated).toBe(expected);
     } else {
       expect(updated).toBe(source);

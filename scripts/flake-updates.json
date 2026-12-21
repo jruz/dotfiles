@@ -4,7 +4,8 @@
     "name": "Claude Code",
     "path": "home/.config/home-manager/packages/claude.nix",
     "packageName": "@anthropic-ai/claude-code",
-    "distTag": "stable"
+    "distTag": "stable",
+    "unstableDistTag": "latest"
   },
   "pi": {
     "kind": "npm",
