@@ -107,7 +107,6 @@ in
         unstable.tmuxinator
         starship
         zoxide
-        unstable.direnv
 
         # EDITORS --------------------
         helix
@@ -198,6 +197,15 @@ in
       "Library/Application Support/nushell".source =
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/.config/nushell";
     };
+  };
+
+  programs.direnv = {
+    enable = true;
+    package = unstable.direnv;
+    nix-direnv.enable = true;
+    enableZshIntegration = false;
+    enableNushellIntegration = false;
+    config.global.warn_timeout = "0s";
   };
 
   programs.home-manager.enable = true;
