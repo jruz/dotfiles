@@ -2,18 +2,26 @@ import { z } from "zod";
 import configurations from "../flake-updates.json";
 
 const CommonSchema = z.object({
-  distTag: z.string().min(1),
   name: z.string().min(1),
-  packageName: z.string().min(1),
   path: z.string().min(1),
 });
 
-const NativeSchema = CommonSchema.extend({
+const RegistrySchema = CommonSchema.extend({
+  distTag: z.string().min(1),
+  packageName: z.string().min(1),
+});
+
+const ManifestSchema = CommonSchema.extend({
+  kind: z.literal("manifest"),
+  manifestUrl: z.url(),
+}).readonly();
+
+const NativeSchema = RegistrySchema.extend({
   kind: z.literal("native"),
   unstableDistTag: z.string().min(1),
 }).readonly();
 
-const NpmSchema = CommonSchema.extend({
+const NpmSchema = RegistrySchema.extend({
   kind: z.literal("npm"),
   repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
   tagPrefix: z.string(),
@@ -22,6 +30,7 @@ const NpmSchema = CommonSchema.extend({
 const ConfigurationSchema = z.discriminatedUnion("kind", [
   NpmSchema,
   NativeSchema,
+  ManifestSchema,
 ]);
 const ConfigurationKeySchema = z.string();
 const ConfigurationsSchema = z

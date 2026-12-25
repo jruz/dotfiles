@@ -1,4 +1,10 @@
 {
+  "agy": {
+    "kind": "manifest",
+    "name": "Antigravity CLI",
+    "path": "home/.config/home-manager/packages/agy.nix",
+    "manifestUrl": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
+  },
   "claude": {
     "kind": "native",
     "name": "Claude Code",

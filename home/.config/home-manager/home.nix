@@ -2,6 +2,7 @@
   config,
   pkgs,
   unstable,
+  agy,
   claude,
   codex,
   chrome-cli,
@@ -138,6 +139,7 @@ in
         nixfmt
 
         # AI -------------------------
+        agy
         claude
         codex
         herdr-core

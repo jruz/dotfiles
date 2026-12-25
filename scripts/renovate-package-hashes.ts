@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { z } from "zod";
 import { log } from "./lib/log.ts";
 
 type Hash = { name: string; sha256: string };
@@ -95,6 +96,67 @@ const herdrCoreHashes: Release = async (version) => {
   return manifestHashes(targets, "sha256");
 };
 
+const AntigravityManifestSchema = z
+  .object({
+    sha512: z.hex().length(128),
+    url: z
+      .url()
+      .startsWith(
+        "https://storage.googleapis.com/antigravity-public/antigravity-cli/",
+      ),
+    version: z.string().regex(/^\d+\.\d+\.\d+$/),
+  })
+  .readonly();
+
+export const fetchAntigravityManifest = async (url: string) => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url} returned ${response.status}`);
+  }
+  const body: unknown = await response.json();
+  return AntigravityManifestSchema.parse(body);
+};
+
+const antigravityTargetPattern =
+  /name = "([^"]+)";\s+sha512 = "([^"]+)";\s+url = "([^"]+)";/g;
+
+const refreshAntigravityHashes = async (
+  version: string,
+  content: string,
+): Promise<string> => {
+  const platforms = ["darwin_arm64", "linux_arm64", "linux_amd64"];
+  const manifests = await Promise.all(
+    platforms.map(async (name) => {
+      const manifest = await fetchAntigravityManifest(
+        `https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/${name}.json`,
+      );
+      if (manifest.version !== version) {
+        throw new Error(
+          `agy ${name}: expected ${version}, got ${manifest.version}`,
+        );
+      }
+      if (
+        !new URL(manifest.url).pathname.startsWith(
+          `/antigravity-public/antigravity-cli/${version}-`,
+        )
+      ) {
+        throw new Error(`agy ${name}: release URL does not match ${version}`);
+      }
+      return { name, ...manifest };
+    }),
+  );
+  return content.replace(
+    antigravityTargetPattern,
+    (match: string, name: string, sha512: string, url: string) => {
+      const manifest = manifests.find((candidate) => candidate.name === name);
+      if (!manifest) {
+        throw new Error(`no manifest for ${name}`);
+      }
+      return match.replace(sha512, manifest.sha512).replace(url, manifest.url);
+    },
+  );
+};
+
 const RELEASES: Record<string, Release> = {
   claude: claudeHashes,
   codex: codexHashes,
@@ -149,6 +211,9 @@ export const refreshPackageHashes = async (
   version: string,
   content: string,
 ): Promise<string> => {
+  if (name === "agy") {
+    return refreshAntigravityHashes(version, content);
+  }
   const release = releaseFor(name);
   const hashes = await release(version);
   const missing = missingTargets(content, hashes);

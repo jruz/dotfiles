@@ -96,7 +96,7 @@ def verify-result [case: record, result: record]: nothing -> nothing {
     }
     if $scenario == "unknown-package" {
         assert equal $result.exit_code 1
-        assert ($result.stderr | str contains "Unknown package: unknown-package. Allowed packages: claude, pi.")
+        assert ($result.stderr | str contains "Unknown package: unknown-package. Allowed packages: agy, claude, pi.")
         assert equal (open --raw $source) original
         assert equal (open --raw $LOCKFILE) original
     }

@@ -106,12 +106,18 @@
           unstable = nixpkgs-unstable.legacyPackages.${system};
           unfree = import nixpkgs {
             inherit system;
-            config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "claude";
+            config.allowUnfreePredicate =
+              pkg:
+              builtins.elem (nixpkgs.lib.getName pkg) [
+                "claude"
+                "agy"
+              ];
           };
         in
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           extraSpecialArgs = {
+            agy = unfree.callPackage ./packages/agy.nix { };
             claude = unfree.callPackage ./packages/claude.nix { };
             codex = pkgs.callPackage ./packages/codex.nix { };
             herdr-core = pkgs.callPackage ./packages/herdr-core.nix { };

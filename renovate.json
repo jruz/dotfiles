@@ -8,6 +8,15 @@
   "customManagers": [
     {
       "customType": "regex",
+      "managerFilePatterns": [
+        "/^home/\\.config/home-manager/packages/agy\\.nix$/"
+      ],
+      "matchStrings": ["version = \"(?<currentValue>[^\"]+)\";"],
+      "depNameTemplate": "agy",
+      "datasourceTemplate": "custom.antigravity-cli"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": ["/^home/\\.config/home-manager/flake\\.nix$/"],
       "matchStrings": [
         "(?<depName>[\\w-]+) = \\{\\s*url = \"github:(?<packageName>jruz/[\\w-]+|pimalaya/calendula)\\?ref=(?<currentValue>v[^\"]+)\";"
@@ -46,6 +55,10 @@
     }
   ],
   "customDatasources": {
+    "antigravity-cli": {
+      "defaultRegistryUrlTemplate": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json",
+      "transformTemplates": ["{\"releases\": [{\"version\": version}]}"]
+    },
     "herdr-core": {
       "defaultRegistryUrlTemplate": "https://releases.herdr.dev/core/latest.json",
       "transformTemplates": ["{\"releases\": [{\"version\": version}]}"]
@@ -90,7 +103,7 @@
       "followTag": "stable"
     },
     {
-      "matchDatasources": ["custom.herdr-core"],
+      "matchDatasources": ["custom.herdr-core", "custom.antigravity-cli"],
       "minimumReleaseAge": null
     },
     {

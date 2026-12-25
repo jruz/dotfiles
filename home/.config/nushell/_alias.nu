@@ -96,6 +96,8 @@ alias n = ^npm
 alias tags = ^ctags -R --exclude=.git --exclude=node_modules
 alias tf = ^terraform
 
+alias ay = ^agy --dangerously-skip-permissions
+alias ayc = ^agy --dangerously-skip-permissions --continue
 alias cl = ^claude --dangerously-skip-permissions --dangerously-load-development-channels server:woodpecker-channel
 alias clc = ^claude --dangerously-skip-permissions --dangerously-load-development-channels server:woodpecker-channel --continue
 alias co = ^codex --dangerously-bypass-approvals-and-sandbox --no-daemon
