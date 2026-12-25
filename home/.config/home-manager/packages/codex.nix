@@ -5,30 +5,30 @@
 }:
 
 let
-  version = "0.178.0";
+  version = "0.179.0";
   targets = {
     aarch64-darwin = {
       name = "aarch64-apple-darwin";
-      sha256 = "a28d9ea62b56fd3a14769f045f433020f654ebc72255cb998d82b59ae0bcbbf7";
+      sha256 = "284f2bc9c57035c21502ccbec64ffee0f3b10f869f84c639b2cfaf636c9bfb60";
       host = {
         name = "code-mode-host-aarch64-apple-darwin";
-        sha256 = "93b19063910f2e76f6171ff351e030eb80dfc34d7b46c54196e514c15ac23673";
+        sha256 = "46ae079ac2362fe08aa1d9b54fc14e72c90f7986a7933665a67f1b1f963b7839";
       };
     };
     aarch64-linux = {
       name = "aarch64-unknown-linux-musl";
-      sha256 = "bb12c2b70cfbdddf9a3026799980a02657e91bf295a94a1490b54f760b869dea";
+      sha256 = "822d7addc8c196cb61a6e34a6f5f95bbd8a60932c348784e70d6535582097a04";
       host = {
         name = "code-mode-host-aarch64-unknown-linux-musl";
-        sha256 = "44d094d45a2d73605ff7fce26c67b6b38499194a7585e3eebadc2f2fd26e1518";
+        sha256 = "7dd644f82480a0b45ea7e0591b2a5153d3052d8493d952ef2dbd4d8562b20d35";
       };
     };
     x86_64-linux = {
       name = "x86_64-unknown-linux-musl";
-      sha256 = "0509630fd2a65c6dd96b3bb6fdd7e3922c78899b324be86748f6fc3535b8705f";
+      sha256 = "8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74";
       host = {
         name = "code-mode-host-x86_64-unknown-linux-musl";
-        sha256 = "66685c35e777bb019458795df0a1ac4865dd3e3e7c489fc703d45c2198108112";
+        sha256 = "38d6eed0a9bd7c7aad9d038c9a9c3bad36edf669b9523aec4723abef11b3763a";
       };
     };
   };
