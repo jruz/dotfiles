@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agent-sessions = {
-      url = "github:jruz/agent-sessions?ref=v0.0.7";
+      url = "github:jruz/agent-sessions?ref=v0.0.8";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agent-tool-check = {
