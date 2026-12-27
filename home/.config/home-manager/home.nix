@@ -193,7 +193,11 @@ in
         masterpdfeditor4
       ]);
 
-    file = pkgs.lib.optionalAttrs isDarwin {
+    file = {
+      "dev/projects/agent-config/skills/agent-sessions/SKILL.md".source =
+        "${agent-sessions}/skills/agent-sessions/SKILL.md";
+    }
+    // pkgs.lib.optionalAttrs isDarwin {
       "Library/Application Support/calendula".source =
         config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/.config/calendula";
       "Library/Application Support/nushell".source =
