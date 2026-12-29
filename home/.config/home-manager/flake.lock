@@ -631,16 +631,16 @@
         "rust-overlay": "rust-overlay_9"
       },
       "locked": {
-        "lastModified": 1798025923,
-        "narHash": "sha256-A1yQl05d/FSYVGBeYk90NYSMW7xIn7NjEvqzysilh2o=",
+        "lastModified": 1798549580,
+        "narHash": "sha256-rkW4qzLRi1E/6ehuNBOvERhP9MI7WNXYBrKlMI9yq/8=",
         "owner": "jruz",
         "repo": "plan",
-        "rev": "33b4f3c3d0d90350f0789cafa7174f9aacff4dcc",
+        "rev": "bcd97e78b456e776770165dad95b3534930ab5f5",
         "type": "github"
       },
       "original": {
         "owner": "jruz",
-        "ref": "v0.6.0",
+        "ref": "v0.7.0",
         "repo": "plan",
         "type": "github"
       }
