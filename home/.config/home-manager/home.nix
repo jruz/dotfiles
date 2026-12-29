@@ -194,9 +194,9 @@ in
       ]);
 
     file = {
-      "dev/projects/agent-config/skills/agent-sessions/SKILL.md".source =
-        "${agent-sessions}/skills/agent-sessions/SKILL.md";
-      "dev/projects/agent-config/skills/plan-md/SKILL.md".source = "${plan}/skills/plan-md/SKILL.md";
+      "dev/projects/agent-config/skills/agent-sessions".source =
+        "${agent-sessions}/skills/agent-sessions";
+      "dev/projects/agent-config/skills/plan-md".source = "${plan}/skills/plan-md";
     }
     // pkgs.lib.optionalAttrs isDarwin {
       "Library/Application Support/calendula".source =
