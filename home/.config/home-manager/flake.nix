@@ -29,7 +29,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     github-settings = {
-      url = "github:jruz/github-settings?ref=v0.1.0";
+      url = "github:jruz/github-settings?ref=v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     woodpecker-settings = {
