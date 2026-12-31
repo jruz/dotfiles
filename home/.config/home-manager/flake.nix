@@ -57,7 +57,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     pank = {
-      url = "github:jruz/pank?ref=v0.2.0";
+      url = "github:jruz/pank?ref=v0.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     slop-detector = {
