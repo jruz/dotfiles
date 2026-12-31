@@ -270,6 +270,24 @@
         "type": "github"
       }
     },
+    "flake-utils_14": {
+      "inputs": {
+        "systems": "systems_14"
+      },
+      "locked": {
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "flake-utils_2": {
       "inputs": {
         "systems": "systems_2"
@@ -584,6 +602,29 @@
         "type": "github"
       }
     },
+    "pank": {
+      "inputs": {
+        "flake-utils": "flake-utils_9",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_9"
+      },
+      "locked": {
+        "lastModified": 1798620496,
+        "narHash": "sha256-5wx71NU3aybtvrI577nqT/PP4h2Qu70vKb2+2JtbG+A=",
+        "owner": "jruz",
+        "repo": "pank",
+        "rev": "f111abb136105a13319c1a1cce5d0b6c6ebacc9c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jruz",
+        "ref": "v0.2.0",
+        "repo": "pank",
+        "type": "github"
+      }
+    },
     "pi": {
       "inputs": {
         "nixpkgs": [
@@ -624,11 +665,11 @@
     },
     "plan": {
       "inputs": {
-        "flake-utils": "flake-utils_9",
+        "flake-utils": "flake-utils_10",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_9"
+        "rust-overlay": "rust-overlay_10"
       },
       "locked": {
         "lastModified": 1798549580,
@@ -677,6 +718,7 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable_2",
+        "pank": "pank",
         "pi": "pi",
         "plan": "plan",
         "rex": "rex",
@@ -727,7 +769,7 @@
     "rust-overlay_10": {
       "inputs": {
         "nixpkgs": [
-          "slop-detector",
+          "plan",
           "nixpkgs"
         ]
       },
@@ -748,7 +790,7 @@
     "rust-overlay_11": {
       "inputs": {
         "nixpkgs": [
-          "template-sync",
+          "slop-detector",
           "nixpkgs"
         ]
       },
@@ -769,7 +811,7 @@
     "rust-overlay_12": {
       "inputs": {
         "nixpkgs": [
-          "woodpecker-channel",
+          "template-sync",
           "nixpkgs"
         ]
       },
@@ -788,6 +830,27 @@
       }
     },
     "rust-overlay_13": {
+      "inputs": {
+        "nixpkgs": [
+          "woodpecker-channel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793697474,
+        "narHash": "sha256-KgJnMIR0ltd7pMcpDWn5q40bzmC7xtlb71clPFNUu+Y=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "fb3eee9d296214ebbcc53921f34e80bb4166e859",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_14": {
       "inputs": {
         "nixpkgs": [
           "woodpecker-settings",
@@ -958,7 +1021,7 @@
     "rust-overlay_9": {
       "inputs": {
         "nixpkgs": [
-          "plan",
+          "pank",
           "nixpkgs"
         ]
       },
@@ -978,11 +1041,11 @@
     },
     "slop-detector": {
       "inputs": {
-        "flake-utils": "flake-utils_10",
+        "flake-utils": "flake-utils_11",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_10"
+        "rust-overlay": "rust-overlay_11"
       },
       "locked": {
         "lastModified": 1797009934,
@@ -1060,6 +1123,21 @@
       }
     },
     "systems_13": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_14": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -1196,11 +1274,11 @@
     },
     "template-sync": {
       "inputs": {
-        "flake-utils": "flake-utils_11",
+        "flake-utils": "flake-utils_12",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_11"
+        "rust-overlay": "rust-overlay_12"
       },
       "locked": {
         "lastModified": 1797765100,
@@ -1219,11 +1297,11 @@
     },
     "woodpecker-channel": {
       "inputs": {
-        "flake-utils": "flake-utils_12",
+        "flake-utils": "flake-utils_13",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_12"
+        "rust-overlay": "rust-overlay_13"
       },
       "locked": {
         "lastModified": 1794954507,
@@ -1242,11 +1320,11 @@
     },
     "woodpecker-settings": {
       "inputs": {
-        "flake-utils": "flake-utils_13",
+        "flake-utils": "flake-utils_14",
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_13"
+        "rust-overlay": "rust-overlay_14"
       },
       "locked": {
         "lastModified": 1796817581,

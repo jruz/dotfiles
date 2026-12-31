@@ -56,6 +56,10 @@
       url = "github:jruz/plan?ref=v0.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pank = {
+      url = "github:jruz/pank?ref=v0.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     slop-detector = {
       url = "github:jruz/slop-detector?ref=v0.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -92,6 +96,7 @@
       woodpecker-channel,
       template-sync,
       plan,
+      pank,
       slop-detector,
       ager,
       git-add-lines,
@@ -137,6 +142,7 @@
               woodpecker-channel
               template-sync
               plan
+              pank
               slop-detector
               ager
               git-add-lines
