@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.179.0";
+  version = "0.180.0";
   targets = {
     aarch64-darwin = {
       name = "aarch64-apple-darwin";
