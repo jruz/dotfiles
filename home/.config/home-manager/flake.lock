@@ -1281,16 +1281,16 @@
         "rust-overlay": "rust-overlay_12"
       },
       "locked": {
-        "lastModified": 1797765100,
-        "narHash": "sha256-qUgAWQTp3xKt+JJmbdhZbnbYq0vKnQqZ5d82q7oJNVg=",
+        "lastModified": 1798806041,
+        "narHash": "sha256-GyEmXW6qBvUtMHAw9gxgDNhukJW2WRoSrdhq25TI9qI=",
         "owner": "jruz",
         "repo": "template-sync",
-        "rev": "3d74217f261b2e0799a0297a343d66776d92de02",
+        "rev": "8b12d6e4e9785452ca46e01160a80c5704d1cb86",
         "type": "github"
       },
       "original": {
         "owner": "jruz",
-        "ref": "v0.4.0",
+        "ref": "v0.5.0",
         "repo": "template-sync",
         "type": "github"
       }

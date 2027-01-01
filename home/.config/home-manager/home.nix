@@ -199,6 +199,7 @@ in
       "dev/projects/agent-config/skills/agent-sessions".source =
         "${agent-sessions}/skills/agent-sessions";
       "dev/projects/agent-config/skills/plan-md".source = "${plan}/skills/plan-md";
+      "dev/projects/agent-config/skills/template".source = "${template-sync}/skills/template";
     }
     // pkgs.lib.optionalAttrs isDarwin {
       "Library/Application Support/calendula".source =
